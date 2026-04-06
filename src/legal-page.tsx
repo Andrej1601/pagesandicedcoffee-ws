@@ -8,7 +8,7 @@ interface LegalSection {
 export default function LegalPage({
   title,
   sections,
-  basePath = "",
+  basePath = "../",
 }: {
   title: string;
   sections: LegalSection[];

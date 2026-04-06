@@ -25,3 +25,27 @@ export function assetUrl(runtime: VariantWebsiteRuntime | undefined, assetPath: 
 
   return "/" + cleanPath;
 }
+
+export function pageUrl(runtime: VariantWebsiteRuntime | undefined, href: string) {
+  if (!href) {
+    return runtime?.mode === "hub" && runtime.siteSlug && runtime.variantSlug
+      ? `/sites/${runtime.siteSlug}/variants/${runtime.variantSlug}`
+      : "/";
+  }
+
+  if (
+    href.startsWith("#") ||
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:")
+  ) {
+    return href;
+  }
+
+  if (runtime?.mode === "hub" && runtime.siteSlug && runtime.variantSlug && href.startsWith("/")) {
+    return `/sites/${runtime.siteSlug}/variants/${runtime.variantSlug}${href}`;
+  }
+
+  return href;
+}

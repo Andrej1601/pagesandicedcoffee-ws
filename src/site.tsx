@@ -5,13 +5,16 @@ import {
   motion,
   useInView,
   useReducedMotion,
+  useScroll,
+  useSpring,
   animate,
   AnimatePresence,
   type Variants,
 } from "framer-motion";
-import { assetUrl, standaloneRuntime, type VariantWebsiteRuntime } from "./runtime";
+import { assetUrl, pageUrl, standaloneRuntime, type VariantWebsiteRuntime } from "./runtime";
 import styles from "./site.module.css";
 import content from "./content.json";
+import { FlowButton } from "../components/ui/flow-button";
 
 /* -------------------------------------------------------
    V11 "Stille Kraft / Bildhero" — Immersive Scrollytelling
@@ -181,6 +184,18 @@ function InstagramCarousel({
           </svg>
         </button>
       )}
+
+      {/* Mobile scroll hint */}
+      <div
+        className={styles.carouselScrollHint}
+        style={{ opacity: canScrollRight ? 1 : 0 }}
+        aria-hidden="true"
+      >
+        <span>Wischen</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </div>
 
       {/* Scrollable track */}
       <div ref={trackRef} className={styles.carouselTrack}>
@@ -449,7 +464,37 @@ const stagger: Variants = {
   visible: { transition: { staggerChildren: 0.15 } },
 };
 
-// ---- Section wrapper with fade-in ----
+// ---- Section wrapper with fade-in (supports variant entrances) ----
+
+type EntranceVariant = "fadeUp" | "clipUp" | "scaleIn" | "slideLeft" | "instant";
+
+const entranceConfigs = {
+  fadeUp: {
+    initial: { opacity: 0, y: 50 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] as const },
+  },
+  clipUp: {
+    initial: { opacity: 0, y: 40, scale: 0.98 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1] as const },
+  },
+  scaleIn: {
+    initial: { opacity: 0, scale: 0.94 },
+    animate: { opacity: 1, scale: 1 },
+    transition: { duration: 1.2, ease: [0.25, 0.1, 0.25, 1] as const },
+  },
+  slideLeft: {
+    initial: { opacity: 0, x: -40 },
+    animate: { opacity: 1, x: 0 },
+    transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const },
+  },
+  instant: {
+    initial: { opacity: 1 },
+    animate: { opacity: 1 },
+    transition: { duration: 0, ease: [0, 0, 1, 1] as const },
+  },
+} as const;
 
 function FadeSection({
   children,
@@ -457,16 +502,19 @@ function FadeSection({
   id,
   delay = 0,
   style,
+  entrance = "fadeUp",
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
   delay?: number;
   style?: React.CSSProperties;
+  entrance?: EntranceVariant;
 }) {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const prefersReducedMotion = useReducedMotion();
+  const config = entranceConfigs[entrance];
 
   return (
     <motion.section
@@ -474,15 +522,15 @@ function FadeSection({
       id={id}
       className={className}
       style={style}
-      initial={prefersReducedMotion ? undefined : { opacity: 0, y: 50 }}
+      initial={prefersReducedMotion ? undefined : config.initial}
       animate={
         prefersReducedMotion
           ? undefined
           : isInView
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: 50 }
+            ? config.animate
+            : config.initial
       }
-      transition={{ duration: 1.1, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ ...config.transition, delay }}
     >
       {children}
     </motion.section>
@@ -544,22 +592,55 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
   const brandSeal = assetUrl(runtime, images.brandSeal);
   const heroImage = assetUrl(runtime, images.heroImage);
   const editorialBreakImage = assetUrl(runtime, images.editorialBreak);
-  const basePath = runtime?.mode === "hub"
-    ? `/sites/${runtime.siteSlug}/variants/${runtime.variantSlug}`
-    : "";
 
   // --- Instagram Feed ---
   const { feed, loading: feedLoading } = useInstagramFeed(BEHOLD_FEED_ID);
   const [selectedPost, setSelectedPost] = useState<BeholdPost | null>(null);
 
+  // --- Mobile menu ---
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   // --- Nav scroll state ---
   const [navScrolled, setNavScrolled] = useState(false);
+
+  // --- Scroll progress bar ---
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
+  // --- Hero parallax (direct scroll state for reliability) ---
+  const [heroScroll, setHeroScroll] = useState(0);
   useEffect(() => {
-    const handleScroll = () => setNavScrolled(window.scrollY > 60);
+    const handleScroll = () => {
+      const sy = window.scrollY;
+      setNavScrolled(sy > 60);
+      setHeroScroll(sy);
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+  const heroT = clamp(heroScroll / 800, 0, 1);
+  const heroT600 = clamp(heroScroll / 600, 0, 1);
+  const heroBackdropY = heroT * 200;
+  const heroBlurY = heroT * 320;
+  const heroContentY = heroT600 * 90;
+  const heroContentOpacity = heroScroll <= 400 ? 1 : 1 - clamp((heroScroll - 400) / 250, 0, 1);
+  const heroShadeOpacity = 0.28 + heroT600 * (0.55 - 0.28);
+  const heroBlurPx = heroT600 * 4;
+  const heroBackdropFilterVal = `saturate(0.95) contrast(1.05) blur(${heroBlurPx}px)`;
+
+  // --- Hero cursor-reactive aura (desktop only) ---
+  const [cursorAura, setCursorAura] = useState({ x: 0, y: 0 });
+  const handleHeroMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 30;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 30;
+    setCursorAura({ x, y });
+  }, []);
+
+  // --- Scroll indicator auto-hide ---
+  const scrollIndicatorVisible = heroScroll <= 100;
 
   // --- Hero entrance animation (staggered on load) ---
   const ease = [0.22, 1, 0.36, 1] as const;
@@ -572,11 +653,29 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
     type: "",
     message: "",
   });
+  const [formTouched, setFormTouched] = useState<Record<string, boolean>>({});
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleFieldChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleFieldBlur = (name: string) => {
+    setFormTouched((prev) => ({ ...prev, [name]: true }));
+  };
+
+  const fieldError = (name: string): string | null => {
+    if (!formTouched[name]) return null;
+    const val = formData[name]?.trim() ?? "";
+    if (name === "name" && !val) return "Bitte gib deinen Namen ein.";
+    if (name === "email") {
+      if (!val) return "Bitte gib deine E-Mail-Adresse ein.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return "Bitte gib eine gültige E-Mail-Adresse ein.";
+    }
+    if (name === "type" && !val) return "Bitte wähle eine Anfrageart.";
+    if (name === "message" && !val) return "Bitte schreibe eine Nachricht.";
+    return null;
   };
 
   const [formError, setFormError] = useState(false);
@@ -619,6 +718,9 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
 
   return (
     <div className={styles.shell}>
+      {/* ===== Scroll progress bar ===== */}
+      <motion.div className={styles.scrollProgress} style={{ scaleX }} />
+
       {/* ===== Navigation ===== */}
       <nav
         className={`${styles.nav} ${navScrolled ? styles.navScrolled : ""}`}
@@ -647,26 +749,107 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
             Anfrage
           </a>
         </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className={styles.navHamburger}
+          onClick={() => setMobileMenuOpen(true)}
+          aria-label="Menü öffnen"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </nav>
 
+      {/* ===== Mobile Menu Overlay ===== */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className={styles.mobileMenu}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <button
+              className={styles.mobileMenuClose}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Menü schließen"
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <nav className={styles.mobileMenuNav}>
+              {NAV_LINKS.map((link, i) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  className={styles.mobileMenuLink}
+                  onClick={() => setMobileMenuOpen(false)}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
+                >
+                  {link.label}
+                </motion.a>
+              ))}
+              <motion.a
+                href="#kontakt"
+                className={styles.mobileMenuCta}
+                onClick={() => setMobileMenuOpen(false)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 + NAV_LINKS.length * 0.08 }}
+              >
+                Anfrage
+              </motion.a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* ===== Hero ===== */}
-      <section className={styles.hero} aria-label="Hero">
+      <section className={styles.hero} aria-label="Hero" onMouseMove={handleHeroMouseMove}>
         <div
           className={styles.heroBackdropBlur}
-          style={{ backgroundImage: `url(${heroImage})` }}
+          style={{
+            backgroundImage: `url(${heroImage})`,
+            transform: prefersReducedMotion ? undefined : `translateY(${heroBlurY}px)`,
+            willChange: "transform",
+          }}
           aria-hidden="true"
         />
         <div
           className={styles.heroBackdrop}
-          style={{ backgroundImage: `url(${heroImage})` }}
+          style={{
+            backgroundImage: `url(${heroImage})`,
+            transform: prefersReducedMotion ? undefined : `translateY(${heroBackdropY}px)`,
+            filter: prefersReducedMotion ? undefined : heroBackdropFilterVal,
+            willChange: "transform, filter",
+          }}
           aria-hidden="true"
         />
-        <div className={styles.heroShade} aria-hidden="true" />
-        <div className={styles.heroAura} aria-hidden="true" />
+        <div className={styles.heroShade} style={{ opacity: prefersReducedMotion ? 0.28 : heroShadeOpacity }} aria-hidden="true" />
+        <div
+          className={styles.heroAura}
+          style={prefersReducedMotion ? {} : {
+            transform: `translate(${cursorAura.x}px, ${cursorAura.y}px)`,
+            transition: "transform 0.8s ease-out",
+          }}
+          aria-hidden="true"
+        />
         <div className={styles.heroFilm} aria-hidden="true" />
         <div className={styles.heroGrain} />
 
-        <div className={styles.heroContent}>
+        <motion.div
+          className={styles.heroContent}
+          style={prefersReducedMotion ? {} : {
+            transform: `translateY(${heroContentY}px)`,
+            opacity: heroContentOpacity,
+          }}
+        >
           {/* Eyebrow */}
           <motion.p
             className={styles.heroEyebrow}
@@ -709,21 +892,21 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.15, ease }}
           >
-            <a href={HERO.primaryCta.href} className={styles.heroPrimaryCta}>
-              {HERO.primaryCta.label}
+            <a href={pageUrl(runtime, HERO.primaryCta.href)}>
+              <FlowButton text={HERO.primaryCta.label} variant="primary" />
             </a>
-            <a href={HERO.secondaryCta.href} className={styles.heroSecondaryCta}>
-              {HERO.secondaryCta.label}
+            <a href={pageUrl(runtime, HERO.secondaryCta.href)}>
+              <FlowButton text={HERO.secondaryCta.label} variant="secondary" />
             </a>
           </motion.div>
-        </div>
+        </motion.div>
 
-        {/* Scroll indicator */}
+        {/* Scroll indicator — pulses, hides on scroll */}
         <motion.div
           className={styles.scrollIndicator}
           initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.5 }}
+          animate={{ opacity: scrollIndicatorVisible ? 1 : 0 }}
+          transition={{ duration: scrollIndicatorVisible ? 1 : 0.6, delay: scrollIndicatorVisible ? 1.5 : 0 }}
           aria-hidden="true"
         >
           <div className={styles.scrollLine} />
@@ -732,18 +915,34 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
       </section>
 
       {/* ===== Manifesto ===== */}
-      <FadeSection className={styles.sectionLight} style={{ padding: "clamp(5rem, 12vw, 10rem) 1.5rem" }}>
+      <FadeSection className={styles.sectionLight} entrance="clipUp" style={{ padding: "clamp(5rem, 12vw, 10rem) 1.5rem" }}>
         <div className={styles.sectionInner}>
           <p className={styles.manifesto}>{MANIFESTO}</p>
         </div>
       </FadeSection>
 
       {/* ===== Über die Marke ===== */}
-      <FadeSection className={styles.sectionLight} id="ueber">
+      <FadeSection className={styles.sectionLight} id="ueber" entrance="fadeUp">
         <div className={styles.aboutWrap}>
           <header className={styles.aboutHeader}>
-            <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>{ABOUT.eyebrow}</p>
-            <h2 className={styles.sectionTitle}>{ABOUT.title}</h2>
+            <motion.p
+              className={`${styles.eyebrow} ${styles.eyebrowLight}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease }}
+            >
+              {ABOUT.eyebrow}
+            </motion.p>
+            <motion.h2
+              className={styles.sectionTitle}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.15, ease }}
+            >
+              {ABOUT.title}
+            </motion.h2>
           </header>
 
           <div className={styles.aboutGrid}>
@@ -773,21 +972,25 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
       </FadeSection>
 
       {/* ===== Editorial Break ===== */}
-      <FadeSection className={styles.editBreak}>
+      <FadeSection className={styles.editBreak} entrance="instant">
         <div className={styles.editBreakInner}>
-          {/* Image + caption */}
+          {/* Image + caption — slides in from left */}
           <motion.div
             className={styles.editBreakVisualWrap}
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, x: "-6%", scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1, ease }}
+            transition={{ duration: 1.2, ease }}
           >
             <div className={styles.editBreakVisual}>
-              <img
+              <motion.img
                 src={editorialBreakImage}
                 alt={images.editorialBreakAlt}
                 className={styles.editBreakImage}
+                initial={{ scale: 1.08 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
               />
             </div>
             <div className={styles.editBreakCaption}>
@@ -796,8 +999,14 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
             </div>
           </motion.div>
 
-          {/* Text column */}
-          <div className={styles.editBreakContent}>
+          {/* Text column — slides in from right */}
+          <motion.div
+            className={styles.editBreakContent}
+            initial={prefersReducedMotion ? false : { opacity: 0, x: "6%" }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.2, delay: 0.15, ease }}
+          >
             <p className={styles.editBreakEyebrow}>{EDITORIAL_BREAK.eyebrow}</p>
 
             <h2 className={styles.editBreakTitle}>
@@ -817,7 +1026,7 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
                 </span>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </FadeSection>
 
@@ -873,13 +1082,29 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
       <FadeSection className={styles.sectionLight} id="leistungen">
         <div className={styles.servicesLayout}>
           <div className={styles.servicesIntro} id="mediakit-einstieg">
-            <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>{SERVICES.eyebrow}</p>
-            <h2 className={styles.sectionTitle}>{SERVICES.title}</h2>
+            <motion.p
+              className={`${styles.eyebrow} ${styles.eyebrowLight}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease }}
+            >
+              {SERVICES.eyebrow}
+            </motion.p>
+            <motion.h2
+              className={styles.sectionTitle}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.15, ease }}
+            >
+              {SERVICES.title}
+            </motion.h2>
             <p className={`${styles.sectionBody} ${styles.sectionBodyMutedLight}`}>
               {SERVICES.subtitle}
             </p>
-            <a href="#media-kit" className={styles.servicesMediaKitCta}>
-              Mediakit
+            <a href={pageUrl(runtime, "/mediakit")} style={{ marginTop: "1.75rem" }}>
+              <FlowButton text="Mediakit" variant="submit" />
             </a>
           </div>
           <motion.div
@@ -930,14 +1155,30 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
       </FadeSection>
 
       {/* ===== KPIs / Media Kit ===== */}
-      <FadeSection className={styles.sectionDark} id="media-kit">
+      <FadeSection className={styles.sectionDark} id="media-kit" entrance="instant">
         <div className={styles.sectionWide}>
           <div style={{ textAlign: "center" }}>
-            <p className={`${styles.eyebrow} ${styles.eyebrowDark}`}>{KPIS.eyebrow}</p>
-            <h2 className={styles.sectionTitle}>{KPIS.title}</h2>
+            <motion.p
+              className={`${styles.eyebrow} ${styles.eyebrowDark}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease }}
+            >
+              {KPIS.eyebrow}
+            </motion.p>
+            <motion.h2
+              className={styles.sectionTitle}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.15, ease }}
+            >
+              {KPIS.title}
+            </motion.h2>
           </div>
           <div className={styles.kpiGrid}>
-            {KPIS.items.map((item) => {
+            {KPIS.items.map((item, i) => {
               // Dynamic follower count from Behold feed
               const resolvedValue =
                 item.dynamic && item.key === "follower" && feed?.followersCount
@@ -945,7 +1186,14 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
                   : item.value;
 
               return (
-                <div key={item.label} className={styles.kpiItem}>
+                <motion.div
+                  key={item.label}
+                  className={styles.kpiItem}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
+                >
                   <div className={styles.kpiValue}>
                     {resolvedValue !== null ? (
                       <>
@@ -958,7 +1206,7 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
                   </div>
                   <p className={styles.kpiLabel}>{item.label}</p>
                   <p className={styles.kpiDetail}>{item.detail}</p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -966,64 +1214,104 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
       </FadeSection>
 
       {/* ===== Testimonials ===== */}
-      <FadeSection className={styles.sectionDark} id="testimonials">
+      <FadeSection className={styles.sectionDark} id="testimonials" entrance="scaleIn">
         <div className={styles.sectionInner}>
           {TESTIMONIALS.map((t, i) => (
-            <div key={t.author}>
+            <motion.div
+              key={t.author}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.9, delay: i * 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            >
               <blockquote className={styles.testimonialQuote} aria-label={`Zitat von ${t.author}`}>
                 {t.quote}
               </blockquote>
               <p className={styles.testimonialAuthor}>{t.author}</p>
               <p className={styles.testimonialRole}>{t.role}</p>
               {i < TESTIMONIALS.length - 1 && <div className={styles.testimonialDivider} />}
-            </div>
+            </motion.div>
           ))}
         </div>
       </FadeSection>
 
       {/* ===== Kontakt ===== */}
-      <FadeSection className={styles.sectionLight} id="kontakt">
+      <FadeSection className={styles.sectionLight} id="kontakt" entrance="fadeUp">
         <div className={styles.sectionInner}>
-          <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>{CONTACT.eyebrow}</p>
-          <h2 className={styles.sectionTitle}>{CONTACT.title}</h2>
+          <motion.p
+            className={`${styles.eyebrow} ${styles.eyebrowLight}`}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease }}
+          >
+            {CONTACT.eyebrow}
+          </motion.p>
+          <motion.h2
+            className={styles.sectionTitle}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.15, ease }}
+          >
+            {CONTACT.title}
+          </motion.h2>
           <p className={`${styles.sectionBody} ${styles.sectionBodyMutedLight}`}>{CONTACT.subtitle}</p>
 
           {formSubmitted ? (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              style={{ marginTop: "2.5rem" }}
+              className={styles.formSuccess}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <p className={styles.sectionTitle} style={{ fontSize: "1.5rem" }}>
-                Vielen Dank.
-              </p>
-              <p className={`${styles.sectionBody} ${styles.sectionBodyMutedLight}`}>
-                Deine Nachricht ist angekommen. Ich melde mich zeitnah bei dir.
-              </p>
+              <motion.div
+                className={styles.formSuccessCheck}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.34, 1.56, 0.64, 1] }}
+              >
+                <svg width="28" height="28" viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </motion.div>
+              <div>
+                <p className={styles.sectionTitle} style={{ fontSize: "1.5rem" }}>
+                  Vielen Dank.
+                </p>
+                <p className={`${styles.sectionBody} ${styles.sectionBodyMutedLight}`}>
+                  Deine Nachricht ist angekommen. Ich melde mich zeitnah bei dir.
+                </p>
+              </div>
             </motion.div>
           ) : (
             <form className={styles.contactForm} onSubmit={handleSubmit} aria-label="Kontaktformular">
               {/* Name + Email row */}
               <div className={`${styles.formRow} ${styles.formRowDouble}`}>
                 {CONTACT.fields.filter((f) => f.name === "name" || f.name === "email").map(
-                  (field) => (
-                    <div key={field.name} className={styles.formField}>
-                      <label htmlFor={`field-${field.name}`} className={styles.formLabel}>
-                        {field.label}
-                        {field.required && <span aria-hidden="true"> *</span>}
-                      </label>
-                      <input
-                        id={`field-${field.name}`}
-                        type={field.type}
-                        required={field.required}
-                        value={formData[field.name] || ""}
-                        onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                        className={styles.formInput}
-                        autoComplete={field.name === "email" ? "email" : "name"}
-                      />
-                    </div>
-                  )
+                  (field) => {
+                    const err = fieldError(field.name);
+                    return (
+                      <div key={field.name} className={`${styles.formField} ${err ? styles.formFieldError : ""}`}>
+                        <label htmlFor={`field-${field.name}`} className={styles.formLabel}>
+                          {field.label}
+                          {field.required && <span aria-hidden="true"> *</span>}
+                        </label>
+                        <input
+                          id={`field-${field.name}`}
+                          type={field.type}
+                          required={field.required}
+                          value={formData[field.name] || ""}
+                          onChange={(e) => handleFieldChange(field.name, e.target.value)}
+                          onBlur={() => handleFieldBlur(field.name)}
+                          className={styles.formInput}
+                          autoComplete={field.name === "email" ? "email" : "name"}
+                          aria-invalid={!!err}
+                        />
+                        {err && <p className={styles.formFieldHint} role="alert">{err}</p>}
+                      </div>
+                    );
+                  }
                 )}
               </div>
 
@@ -1045,50 +1333,65 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
                 </div>
 
                 {/* Select */}
-                <div className={styles.formField}>
-                  <label htmlFor="field-type" className={styles.formLabel}>
-                    Art der Anfrage *
-                  </label>
-                  <select
-                    id="field-type"
-                    required
-                    value={formData.type || ""}
-                    onChange={(e) => handleFieldChange("type", e.target.value)}
-                    className={styles.formSelect}
-                  >
-                    <option value="" disabled>
-                      Bitte wählen
-                    </option>
-                    {CONTACT.fields.find((f) => f.name === "type")?.options?.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {(() => {
+                  const err = fieldError("type");
+                  return (
+                    <div className={`${styles.formField} ${err ? styles.formFieldError : ""}`}>
+                      <label htmlFor="field-type" className={styles.formLabel}>
+                        Art der Anfrage *
+                      </label>
+                      <select
+                        id="field-type"
+                        required
+                        value={formData.type || ""}
+                        onChange={(e) => handleFieldChange("type", e.target.value)}
+                        onBlur={() => handleFieldBlur("type")}
+                        className={styles.formSelect}
+                        aria-invalid={!!err}
+                      >
+                        <option value="" disabled>
+                          Bitte wählen
+                        </option>
+                        {CONTACT.fields.find((f) => f.name === "type")?.options?.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      {err && <p className={styles.formFieldHint} role="alert">{err}</p>}
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Message */}
-              <div className={styles.formField}>
-                <label htmlFor="field-message" className={styles.formLabel}>
-                  Nachricht *
-                </label>
-                <textarea
-                  id="field-message"
-                  required
-                  value={formData.message || ""}
-                  onChange={(e) => handleFieldChange("message", e.target.value)}
-                  className={styles.formTextarea}
-                />
-              </div>
+              {(() => {
+                const err = fieldError("message");
+                return (
+                  <div className={`${styles.formField} ${err ? styles.formFieldError : ""}`}>
+                    <label htmlFor="field-message" className={styles.formLabel}>
+                      Nachricht *
+                    </label>
+                    <textarea
+                      id="field-message"
+                      required
+                      value={formData.message || ""}
+                      onChange={(e) => handleFieldChange("message", e.target.value)}
+                      onBlur={() => handleFieldBlur("message")}
+                      className={styles.formTextarea}
+                      aria-invalid={!!err}
+                    />
+                    {err && <p className={styles.formFieldHint} role="alert">{err}</p>}
+                  </div>
+                );
+              })()}
 
-              <button
+              <FlowButton
                 type="submit"
-                className={styles.formSubmit}
+                variant="submit"
+                text={formSubmitting ? "Wird gesendet..." : CONTACT.submitLabel}
                 disabled={formSubmitting}
-              >
-                {formSubmitting ? "Wird gesendet..." : CONTACT.submitLabel}
-              </button>
+              />
 
               {formError && (
                 <p className={styles.formError}>
@@ -1108,33 +1411,31 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
 
       {/* ===== Footer ===== */}
       <footer className={styles.footer} role="contentinfo">
-        <p className={styles.footerBrand}>pagesandicedcoffee</p>
-        <div className={styles.footerDivider} />
-
-        <div className={styles.footerLinks}>
+        <div className={styles.footerRow}>
           <a href={FOOTER.instagram} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" />
               <circle cx="12" cy="12" r="5" />
               <circle cx="17.5" cy="6.5" r="1.5" />
             </svg>
             Instagram
           </a>
+          <span className={styles.footerSep} aria-hidden="true" />
           <a href={`mailto:${CONTACT.email}`} className={styles.footerLink}>
             {CONTACT.email}
           </a>
-        </div>
-
-        <div className={styles.footerLegal}>
-          {FOOTER.legal.map((item) => (
-            <a key={item.href} href={`${basePath}${item.href}`} className={styles.footerLink}>
-              {item.label}
-            </a>
+          <span className={styles.footerSep} aria-hidden="true" />
+          {FOOTER.legal.map((item, i) => (
+            <span key={item.href} style={{ display: 'contents' }}>
+              <a href={pageUrl(runtime, item.href)} className={styles.footerLink}>
+                {item.label}
+              </a>
+              {i < FOOTER.legal.length - 1 && <span className={styles.footerSep} aria-hidden="true" />}
+            </span>
           ))}
         </div>
-
         <p className={styles.footerCopyright}>
-          &copy; {new Date().getFullYear()} pagesandicedcoffee. Alle Rechte vorbehalten.
+          &copy; {new Date().getFullYear()} pagesandicedcoffee
         </p>
       </footer>
 
