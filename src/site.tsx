@@ -1218,7 +1218,7 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
         <div className={styles.sectionInner}>
           {TESTIMONIALS.map((t, i) => (
             <motion.div
-              key={t.author}
+              key={`${t.author}-${i}`}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
