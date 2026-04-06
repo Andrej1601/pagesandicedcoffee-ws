@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "../../src/seo";
 
 export const metadata: Metadata = {
   title: `Mediakit – pagesandicedcoffee`,
+  description: "Mediakit von pagesandicedcoffee fuer Verlage, Buchhandlungen und Marken.",
+  alternates: {
+    canonical: "/mediakit",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+  openGraph: {
+    title: `Mediakit – pagesandicedcoffee`,
+    description: "Mediakit von pagesandicedcoffee fuer Verlage, Buchhandlungen und Marken.",
+    url: absoluteUrl("/mediakit"),
+  },
 };
 
 export default function MediakitPage() {
