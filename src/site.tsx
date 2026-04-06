@@ -35,7 +35,7 @@ const {
   brandNotes: BRAND_NOTES,
   instagram: INSTAGRAM_SECTION,
   services: SERVICES,
-  cooperations: COOPERATIONS,
+  process: PROCESS,
   kpis: KPIS,
   testimonials: TESTIMONIALS,
   contact: CONTACT,
@@ -622,13 +622,11 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
   const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
   const heroT = clamp(heroScroll / 800, 0, 1);
   const heroT600 = clamp(heroScroll / 600, 0, 1);
-  const heroBackdropY = heroT * 200;
-  const heroBlurY = heroT * 320;
+  const heroBackdropY = heroT * 50;
+  const heroBlurY = heroT * 70;
   const heroContentY = heroT600 * 90;
   const heroContentOpacity = heroScroll <= 400 ? 1 : 1 - clamp((heroScroll - 400) / 250, 0, 1);
   const heroShadeOpacity = 0.28 + heroT600 * (0.55 - 0.28);
-  const heroBlurPx = heroT600 * 4;
-  const heroBackdropFilterVal = `saturate(0.95) contrast(1.05) blur(${heroBlurPx}px)`;
 
   // --- Hero cursor-reactive aura (desktop only) ---
   const [cursorAura, setCursorAura] = useState({ x: 0, y: 0 });
@@ -812,25 +810,25 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
 
       {/* ===== Hero ===== */}
       <section className={styles.hero} aria-label="Hero" onMouseMove={handleHeroMouseMove}>
+        {/* Video backdrop */}
         <div
-          className={styles.heroBackdropBlur}
+          className={styles.heroVideoWrap}
           style={{
-            backgroundImage: `url(${heroImage})`,
-            transform: prefersReducedMotion ? undefined : `translateY(${heroBlurY}px)`,
+            transform: prefersReducedMotion ? undefined : `translateY(${heroBackdropY}px)`,
             willChange: "transform",
           }}
           aria-hidden="true"
-        />
-        <div
-          className={styles.heroBackdrop}
-          style={{
-            backgroundImage: `url(${heroImage})`,
-            transform: prefersReducedMotion ? undefined : `translateY(${heroBackdropY}px)`,
-            filter: prefersReducedMotion ? undefined : heroBackdropFilterVal,
-            willChange: "transform, filter",
-          }}
-          aria-hidden="true"
-        />
+        >
+          <video
+            className={styles.heroVideo}
+            src={assetUrl(runtime, "Video_Korrektur_und_Fertigstellung-ezgif.com-video-cutter.webm")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        </div>
         <div className={styles.heroShade} style={{ opacity: prefersReducedMotion ? 0.28 : heroShadeOpacity }} aria-hidden="true" />
         <div
           className={styles.heroAura}
@@ -896,7 +894,7 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
               <FlowButton text={HERO.primaryCta.label} variant="primary" />
             </a>
             <a href={pageUrl(runtime, HERO.secondaryCta.href)}>
-              <FlowButton text={HERO.secondaryCta.label} variant="secondary" />
+              <FlowButton text={HERO.secondaryCta.label} variant="secondaryFilled" />
             </a>
           </motion.div>
         </motion.div>
@@ -1129,28 +1127,65 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
         </div>
       </FadeSection>
 
-      {/* ===== Kooperationen ===== */}
-      <FadeSection className={styles.sectionLight} id="kooperationen">
-        <div className={styles.sectionWide}>
-          <div className={styles.sectionInner}>
-            <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>{COOPERATIONS.eyebrow}</p>
-            <h2 className={styles.sectionTitle}>{COOPERATIONS.title}</h2>
-          </div>
-          <motion.div
-            className={styles.coopGrid}
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-          >
-            {COOPERATIONS.items.map((item) => (
-              <motion.div key={item.partner} className={styles.coopCard} variants={fadeUp}>
-                <h3 className={styles.coopPartner}>{item.partner}</h3>
-                <p className={styles.coopProject}>{item.project}</p>
-                <p className={styles.coopDescription}>{item.description}</p>
+      {/* ===== Prozess ===== */}
+      <FadeSection className={styles.processSection} id="prozess" entrance="clipUp">
+        <div className={styles.processInner}>
+          <header className={styles.processHeader}>
+            <motion.p
+              className={`${styles.eyebrow} ${styles.eyebrowLight}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease }}
+            >
+              {PROCESS.eyebrow}
+            </motion.p>
+            <motion.h2
+              className={styles.sectionTitle}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.15, ease }}
+            >
+              {PROCESS.title}
+            </motion.h2>
+            <motion.p
+              className={styles.processSubtitle}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3, ease }}
+            >
+              {PROCESS.subtitle}
+            </motion.p>
+          </header>
+
+          <div className={styles.processTimeline}>
+            {/* Vertical connecting line */}
+            <div className={styles.processLine} aria-hidden="true" />
+
+            {PROCESS.steps.map((step: { number: string; title: string; description: string; optional?: boolean }, i: number) => (
+              <motion.div
+                key={step.number}
+                className={`${styles.processStep} ${step.optional ? styles.processStepOptional : ""}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.9, delay: i * 0.1, ease }}
+              >
+                <div className={styles.processStepDot} aria-hidden="true">
+                  <span className={styles.processStepNumber}>{step.number}</span>
+                </div>
+                <div className={styles.processStepContent}>
+                  <h3 className={styles.processStepTitle}>
+                    {step.title}
+                    {step.optional && <span className={styles.processStepBadge}>Optional</span>}
+                  </h3>
+                  <p className={styles.processStepBody}>{step.description}</p>
+                </div>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </FadeSection>
 
@@ -1228,7 +1263,6 @@ export default function Site({ runtime = standaloneRuntime }: { runtime?: Varian
                 {t.quote}
               </blockquote>
               <p className={styles.testimonialAuthor}>{t.author}</p>
-              <p className={styles.testimonialRole}>{t.role}</p>
               {i < TESTIMONIALS.length - 1 && <div className={styles.testimonialDivider} />}
             </motion.div>
           ))}

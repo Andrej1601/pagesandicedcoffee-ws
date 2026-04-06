@@ -4,7 +4,7 @@ import Site from "../src/site";
 import { standaloneRuntime } from "../src/runtime";
 
 export const metadata: Metadata = {
-  title: variant.name,
+  title: variant.metaTitle ?? variant.name,
   description: variant.summary
 };
 

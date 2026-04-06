@@ -1,6 +1,6 @@
 'use client';
 
-type FlowButtonVariant = 'primary' | 'secondary' | 'submit';
+type FlowButtonVariant = 'primary' | 'secondary' | 'secondaryFilled' | 'submit';
 
 interface FlowButtonProps {
   text?: string;
@@ -26,6 +26,12 @@ const variants: Record<FlowButtonVariant, {
     text: '#1a1f1a',
     border: 'rgba(26,31,26,0.25)',
     initialBg: 'transparent',
+  },
+  secondaryFilled: {
+    fill: '#fbfea5',
+    text: '#1a1f1a',
+    border: 'transparent',
+    initialBg: '#aeb9a1',
   },
   submit: {
     fill: '#fbfea5',
