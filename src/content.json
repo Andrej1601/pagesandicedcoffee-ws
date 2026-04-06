@@ -1,0 +1,225 @@
+{
+  "settings": {
+    "beholdFeedId": "xhcBFnFcstZbv0zE5hlH",
+    "web3formsKey": "3b264dd9-38bb-445a-a35d-6772134bd822"
+  },
+  "images": {
+    "brandSeal": "brand-seal.png",
+    "heroImage": "hero-bookscape.webp",
+    "editorialBreak": "editorial-break.webp",
+    "editorialBreakAlt": "Katharina in einer warmen, editoriellen Lesesituation"
+  },
+  "nav": [
+    { "label": "Instagram", "href": "#instagram" },
+    { "label": "Leistungen", "href": "#leistungen" },
+    { "label": "Kooperationen", "href": "#kooperationen" },
+    { "label": "Kontakt", "href": "#kontakt" }
+  ],
+  "hero": {
+    "eyebrow": "@pagesandicedcoffee",
+    "titleLines": ["Haltung", "statt Hype."],
+    "subtitle": "Buchbloggerin. Content Creatorin. Stimme mit Meinung.",
+    "primaryCta": { "label": "Zusammenarbeit", "href": "#kontakt" },
+    "secondaryCta": { "label": "Mediakit", "href": "#mediakit-einstieg" }
+  },
+  "manifesto": "Bücher sind mehr als schöne Cover und Farbschnitte. Literatur ist mehr als Unterhaltung. Diese Seite geht bewusst einen anderen Weg — weg vom Hype, hin zur Haltung. Hier zählt, was bleibt: Sprache, Wirkung, Gedanken.",
+  "editorialStatement": "Seit 2019 teile ich regelmäßig meine Gedanken zu Büchern.\nUnd lange Zeit war ich Teil einer Buchwelt, die stark von Trends, Ästhetik und bestimmten Genres geprägt war.\n\nIch habe vieles davon mitgemacht.\nBis zu dem Punkt, an dem ich gemerkt habe: Das bin nicht mehr ich.\n\nZu viel Oberfläche.\nZu viele gleiche Meinungen.\nZu wenig Raum für das, was Literatur eigentlich kann.\n\nHeute lese ich anders.\nAufmerksamer. Ruhiger. Kritischer.\n\nUnd genau das spiegelt sich hier wider.",
+  "about": {
+    "eyebrow": "Über die Marke",
+    "title": "Warum pagesandicedcoffee existiert.",
+    "paragraphs": [
+      "pagesandicedcoffee ist mit der Zeit leiser geworden — und gleichzeitig klarer.",
+      "Was als klassischer Buchaccount begann, hat sich Schritt für Schritt verändert. Weg von der ständigen Suche nach dem nächsten Hype. Weg von einer Buchwelt, die oft schneller bewertet als verstanden wird.",
+      "Heute geht es genau darum. Um Texte, die nachhallen. Um Sprache, die etwas auslöst. Und um Gedanken, die nicht nach dem Zuklappen verschwinden.",
+      "Keine Rankings, keine schnellen Urteile, sondern ehrliche, differenzierte Auseinandersetzung.",
+      "Weil Literatur mehr kann, wenn man sie lässt."
+    ],
+    "questionLead": "Geblieben ist die Frage:",
+    "question": "Was macht ein Buch eigentlich mit uns, wenn wir wirklich hinschauen?"
+  },
+  "editorialBreak": {
+    "eyebrow": "Editorial Note",
+    "titleLine1": "Keine Listen. Keine Lesehypes.",
+    "titleLine2": "Sondern Literatur, die etwas auslöst.",
+    "captionLabel": "Positionierung",
+    "caption": "Mein Content über Bücher setzt auf Tiefe statt Schnelllebigkeit."
+  },
+  "brandNotes": [
+    "Keine Sterne-Logik",
+    "Kein Farbschnitt-Fetisch",
+    "Keine Meinung auf halber Lautstärke"
+  ],
+  "instagram": {
+    "eyebrow": "Instagram",
+    "title": "Aktuelle Einblicke.",
+    "subtitle": "Bücher, Gedanken und Momente — direkt aus dem Feed von @pagesandicedcoffee."
+  },
+  "services": {
+    "eyebrow": "Leistungen",
+    "title": "Zusammenarbeit mit Substanz.",
+    "subtitle": "Für Marken, die mehr wollen als Sichtbarkeit und bereit sind, auf Inhalt zu setzen.",
+    "items": [
+      {
+        "title": "Content Creation",
+        "body": "Inhalte für Social Media, die über das Visuelle hinausgehen. Ich entwickle Content, der nicht nur funktioniert, sondern etwas auslöst. Bild- und Videoformate, die sich mit Sprache, Wirkung und Subtext beschäftigen und über das Offensichtliche hinausgehen."
+      },
+      {
+        "title": "Rezension & Buchinszenierung",
+        "body": "Bücher sichtbar machen, ohne sie auf Ästhetik zu reduzieren. Ich verbinde ehrliche, differenzierte Besprechungen mit visuellen Umsetzungen, die die Atmosphäre eines Buches einfangen und gleichzeitig zeigen, was inhaltlich dahintersteht."
+      },
+      {
+        "title": "UGC & Kampagnen",
+        "body": "Content, der sich einfügt und trotzdem heraussticht. Ich begleite Kampagnen und entwickle User Generated Content, der glaubwürdig ist, zur Marke passt und bei der Community Wirkung entfaltet, statt nur Reichweite zu erzeugen."
+      },
+      {
+        "title": "Event- & Messekooperationen",
+        "body": "Literarische Momente festhalten, wie sie wirklich sind. Ich begleite Lesungen, Messen und Veranstaltungen mit Content, der Atmosphäre einfängt, Einblicke gibt und den Fokus auf das legt, worum es geht: Literatur."
+      }
+    ]
+  },
+  "cooperations": {
+    "eyebrow": "Kooperationen",
+    "title": "Ausgewählte Zusammenarbeit.",
+    "items": [
+      {
+        "partner": "Suhrkamp Verlag",
+        "project": "Herbstkampagne 2025",
+        "description": "Rezension, Story-Serie und Feedpost für drei Neuerscheinungen."
+      },
+      {
+        "partner": "Buchhandlung Proust",
+        "project": "Content-Partnerschaft",
+        "description": "Monatliche Buchinszenierungen und Community-Content."
+      },
+      {
+        "partner": "Frankfurter Buchmesse",
+        "project": "Messebegleitung 2025",
+        "description": "Drei Tage Reels, Stories und Hintergrund-Content."
+      }
+    ]
+  },
+  "kpis": {
+    "eyebrow": "Reichweite",
+    "title": "Zahlen, die für sich sprechen.",
+    "items": [
+      {
+        "key": "follower",
+        "dynamic": true,
+        "value": 15500,
+        "suffix": "k",
+        "displayValue": "15,5k",
+        "label": "Follower",
+        "detail": "Organisch gewachsene Community"
+      },
+      {
+        "key": "engagement",
+        "dynamic": false,
+        "value": 6,
+        "suffix": "%",
+        "displayValue": "6%",
+        "label": "Engagement Rate",
+        "detail": "Aktive, literaturinteressierte Zielgruppe"
+      },
+      {
+        "key": "reach",
+        "dynamic": false,
+        "value": 94000,
+        "suffix": "k",
+        "displayValue": "94k",
+        "label": "Erreichte Konten/Monat",
+        "detail": "Nachhaltige Reichweite"
+      },
+      {
+        "key": "audience",
+        "dynamic": false,
+        "value": null,
+        "suffix": "",
+        "displayValue": "Frauen, 20–60",
+        "label": "Zielgruppe",
+        "detail": "Literatur- und kulturaffin"
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "quote": "Die Zusammenarbeit mit Katharina war geprägt von Professionalität, Tiefe und einem echten Verständnis für unser Programm. Selten erlebt man so durchdachten Content.",
+      "author": "Lena Meier",
+      "role": "Lektorin, Suhrkamp Verlag"
+    },
+    {
+      "quote": "Katharina bringt eine Haltung mit, die sich in jedem Beitrag spüren lässt. Das macht den Unterschied.",
+      "author": "Marcus Weber",
+      "role": "Inhaber, Buchhandlung Proust"
+    }
+  ],
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Lass uns sprechen.",
+    "subtitle": "Für Kooperationsanfragen, Verlagsprojekte oder andere Zusammenarbeit — ich freue mich auf deine Nachricht.",
+    "email": "katharina@pagesandicedcoffee.de",
+    "submitLabel": "Nachricht senden",
+    "fields": [
+      { "name": "name", "label": "Name", "type": "text", "required": true },
+      { "name": "email", "label": "E-Mail", "type": "email", "required": true },
+      { "name": "company", "label": "Unternehmen", "type": "text", "required": false },
+      {
+        "name": "type",
+        "label": "Art der Anfrage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Kooperationsanfrage",
+          "UGC/Content Creation",
+          "Verlagsanfrage",
+          "Event-/Messekooperation",
+          "Mediakit anfragen",
+          "Sonstiges"
+        ]
+      },
+      { "name": "message", "label": "Nachricht", "type": "textarea", "required": true }
+    ]
+  },
+  "footer": {
+    "instagram": "https://instagram.com/pagesandicedcoffee",
+    "legal": [
+      { "label": "Impressum", "href": "/impressum" },
+      { "label": "Datenschutz", "href": "/datenschutz" }
+    ]
+  },
+  "legal": {
+    "impressum": {
+      "title": "Impressum",
+      "sections": [
+        {
+          "heading": "Angaben gemäß § 5 DDG",
+          "body": "Pagesandicedcoffee – Katharina Soennecken\n\nc/o Autorenglück\nAlbert-Einstein-Str. 47\n02977 Hoyerswerda\n\nKontakt:\nE-Mail: katharina.soennecken@gmail.com"
+        },
+        {
+          "heading": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+          "body": "Pagesandicedcoffee – Katharina Soennecken\n\nc/o Autorenglück\nAlbert-Einstein-Str. 47\n02977 Hoyerswerda"
+        },
+        {
+          "heading": "Haftung für Inhalte",
+          "body": "Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen."
+        },
+        {
+          "heading": "Haftung für Links",
+          "body": "Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen."
+        },
+        {
+          "heading": "Urheberrecht",
+          "body": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen."
+        }
+      ]
+    },
+    "datenschutz": {
+      "title": "Datenschutz",
+      "sections": [
+        {
+          "heading": "Datenschutzerklärung",
+          "body": "Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.\n\nWir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.\n\nDer Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit ausdrücklich widersprochen. Die Betreiber der Seiten behalten sich ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von Werbeinformationen, etwa durch Spam-Mails, vor."
+        }
+      ]
+    }
+  }
+}
