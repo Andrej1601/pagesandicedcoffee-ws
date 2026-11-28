@@ -25,9 +25,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
 
-  /* Der Tag des Baus, zum Beispiel 2026-11-21. Er wird beim Bauen fest eingesetzt, die Sitemap nennt ihn als Änderungsdatum. */
-  env: { BAUDATUM: new Date().toISOString().slice(0, 10) },
-
   /* Das Mediakit gibt es nur auf Anfrage. Die alte Unterseite führt zum Formular. */
   async redirects() {
     return [{ source: "/mediakit", destination: "/#kontakt", statusCode: 301 }];
@@ -51,6 +48,12 @@ const nextConfig: NextConfig = {
         // Eigene Bilder darf der Browser einen Tag lang behalten. Ein ausgetauschtes Bild ist spätestens dann überall neu.
         source: "/bilder/:datei*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        // Die Startseite nennt im HTTP-Kopf ihre Kurzfassung für KI-Assistenten und die Sitemap (Link-Header nach RFC 8288).
+        // So finden Agenten beides, ohne die Seite zu lesen. Die Verweise auf die Schriften schickt Next.js weiter in einer eigenen Link-Zeile.
+        source: "/",
+        headers: [{ key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"' }],
       },
     ];
   },

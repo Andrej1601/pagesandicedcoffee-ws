@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { kontaktMail } from "@/inhalte";
 
-/* Die Auswahl im Formular. Die Reihenfolge ist fest, der erste Eintrag ist die Standardauswahl. */
+/* Die Auswahl im Formular. Die Reihenfolge ist fest, der erste Eintrag ist die Standardauswahl.
+   Dieselbe Liste steht in app/api/kontakt/route.ts. Ändert sich ein Eintrag, dort genauso ändern, sonst landet er unter „Etwas anderes". */
 const ANLIEGEN = [
   "Mediakit anfragen",
-  "Beitrag auf deinem Kanal",
-  "UGC für unsere Werbung",
+  "Beitrag bei @pagesandicedcoffee",
+  "UGC für unseren Kanal",
   "Lesung, Messe, Moderation",
   "Etwas anderes",
 ];
@@ -203,7 +204,9 @@ export function Kontaktformular() {
 
       {/* Spamschutz: Dieses Feld sehen Menschen nicht. Wer es ausfüllt, ist ein Bot. */}
       <div className="falle" aria-hidden="true">
-        <label htmlFor="feld-website">Website</label>
+        {/* Der Feldname „website" lockt einfache Spam-Programme. Die Beschriftung sagt Agenten, die Formulare für andere ausfüllen,
+            dass hier nichts hingehört. Sonst trügen sie die Website der Firma ein, und die Anfrage ginge still verloren. */}
+        <label htmlFor="feld-website">Dieses Feld bitte leer lassen</label>
         <input id="feld-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 

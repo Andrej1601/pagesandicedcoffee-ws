@@ -1,13 +1,13 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 
 /*
- * Gemeinsamer Rahmen für Impressum und Datenschutz: schlanke Kopfzeile, Text, Fußzeile.
- * Die Texte selbst liegen als Daten im Ordner recht/.
+ * Gemeinsamer Rahmen für Impressum, Datenschutz und die Seite für Adressen, die es nicht gibt:
+ * schlanke Kopfzeile, Text, Fußzeile. Die Rechtstexte selbst liegen als Daten im Ordner recht/.
  */
 
 type Abschnitt = { titel: string; text: string };
 
-export function Rechtsseite({ titel, abschnitte }: { titel: string; abschnitte: Abschnitt[] }) {
+export function Seitenrahmen({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="kopf">
@@ -23,26 +23,7 @@ export function Rechtsseite({ titel, abschnitte }: { titel: string; abschnitte: 
 
       {/* Derselbe Aufbau wie die Startseite: Der Text steht im Satzspiegel, der Rand bleibt leer. */}
       <main>
-        <div className="seite">
-          <article className="recht">
-            <h1>{titel}</h1>
-            {abschnitte.map((abschnitt) => (
-              <section key={abschnitt.titel}>
-                <h2>{abschnitt.titel}</h2>
-                {abschnitt.text.split("\n\n").map((absatz, i) => (
-                  <p key={i} className={absatz.startsWith("PRÜFEN:") ? "recht__offen" : undefined}>
-                    {absatz.split("\n").map((zeile, j) => (
-                      <Fragment key={j}>
-                        {j > 0 ? <br /> : null}
-                        {zeile}
-                      </Fragment>
-                    ))}
-                  </p>
-                ))}
-              </section>
-            ))}
-          </article>
-        </div>
+        <div className="seite">{children}</div>
       </main>
 
       <footer className="fuss">
@@ -52,5 +33,30 @@ export function Rechtsseite({ titel, abschnitte }: { titel: string; abschnitte: 
         </div>
       </footer>
     </>
+  );
+}
+
+export function Rechtsseite({ titel, abschnitte }: { titel: string; abschnitte: Abschnitt[] }) {
+  return (
+    <Seitenrahmen>
+      <article className="recht">
+        <h1>{titel}</h1>
+        {abschnitte.map((abschnitt) => (
+          <section key={abschnitt.titel}>
+            <h2>{abschnitt.titel}</h2>
+            {abschnitt.text.split("\n\n").map((absatz, i) => (
+              <p key={i} className={absatz.startsWith("PRÜFEN:") ? "recht__offen" : undefined}>
+                {absatz.split("\n").map((zeile, j) => (
+                  <Fragment key={j}>
+                    {j > 0 ? <br /> : null}
+                    {zeile}
+                  </Fragment>
+                ))}
+              </p>
+            ))}
+          </section>
+        ))}
+      </article>
+    </Seitenrahmen>
   );
 }

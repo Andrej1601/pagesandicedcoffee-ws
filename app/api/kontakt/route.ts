@@ -18,10 +18,11 @@ import { kontaktMail } from "@/inhalte";
  *                       wirkungslos, sobald SMTP_PASS gesetzt ist)
  */
 
+/* Dieselbe Liste wie im Formular (app/interaktiv.tsx). Beide müssen gleich sein. */
 const ANLIEGEN = [
   "Mediakit anfragen",
-  "Beitrag auf deinem Kanal",
-  "UGC für unsere Werbung",
+  "Beitrag bei @pagesandicedcoffee",
+  "UGC für unseren Kanal",
   "Lesung, Messe, Moderation",
   "Etwas anderes",
 ];

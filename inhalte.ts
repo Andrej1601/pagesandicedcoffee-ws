@@ -88,7 +88,8 @@ export const formate = [
 export const fragen = [
   {
     frage: "Wer steckt hinter pagesandicedcoffee?",
-    antwort: "Katharina Soennecken. Seit 2023 erzähle ich auf Instagram von Gegenwartsliteratur.",
+    antwort:
+      "Katharina Soennecken. Seit 2023 erzähle ich als Creatorin auf Instagram von Gegenwartsliteratur. Mein Kanal heißt @pagesandicedcoffee: Literaturkritik auf Instagram, Haltung statt Hype.",
   },
   {
     frage: "Mit wem arbeitest du zusammen?",
@@ -109,6 +110,11 @@ export const fragen = [
   {
     frage: "Wo finde ich Preise?",
     antwort: "Im Mediakit. Das schicke ich dir auf Anfrage.",
+  },
+  {
+    frage: "Wie erreiche ich dich für eine Kooperation?",
+    antwort:
+      "Über das Formular auf dieser Seite oder per Mail an katharina@pagesandicedcoffee.de. Das Mediakit schicke ich dir auf Anfrage.",
   },
 ];
 
@@ -134,5 +140,5 @@ export const instagramFeed = {
 export const buchkulturAusgabe = "https://www.buchkultur.net/iwb_buk_issues/ausgabe-228/";
 
 /** Feste Adressen. Nur ändern, wenn sich Profil oder Postfach ändern. */
-export const instagramProfil = "https://instagram.com/pagesandicedcoffee";
+export const instagramProfil = "https://www.instagram.com/pagesandicedcoffee/";
 export const kontaktMail = "katharina@pagesandicedcoffee.de";

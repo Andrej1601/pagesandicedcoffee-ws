@@ -26,5 +26,6 @@ npm run start      # die gebaute Seite starten
 | Impressum und Datenschutz | `recht/impressum.json`, `recht/datenschutz.json` |
 | Bilder | `public/bilder/` |
 | Schriften | `app/fonts/` |
+| Für Suchmaschinen und KI-Assistenten: `robots.txt`, Sitemap, `/llms.txt` | `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts` (die llms.txt entsteht aus `inhalte.ts`) |
 
 Hostinger-Einstellungen: Build-Befehl `npm run build`, Start-Befehl `npm run start`, Node.js 22.

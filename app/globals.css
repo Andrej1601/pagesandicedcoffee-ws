@@ -4,6 +4,7 @@
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · waive 49b · zwei Zeilen, Umbruch nur nach dem @ · katharina@pagesandicedcoffee.de lässt sich nicht kürzen und passt bei 320 px nicht in eine Zeile */
 /* Hallmark · dismissed 28a · page.tsx:15 ist der Instagram-Streifen unter dem ersten Bildschirm, das LCP ist das Hero-Foto und lädt ohne lazy */
+/* Hallmark · dropped https://instagram.com/pagesandicedcoffee · dasselbe Profil steht seit dem 28.11.2026 als https://www.instagram.com/pagesandicedcoffee/ in inhalte.ts, geändert von der SEO-Sitzung */
 /* Hallmark · answered F8 · die Linie unter der Kopfzeile erscheint auf den ersten 5rem Scrollweg als Zustand, gezogen werden allein die Haarlinien */
 
 /* pagesandicedcoffee.de · Aufbau „Kritische Ausgabe"
@@ -192,15 +193,17 @@ p, dd, figcaption { text-wrap: pretty; }
 }
 .register > li:last-child .eintrag::after, .leistung:last-child::after, .frage:last-child::after { top: auto; bottom: 0; }
 
-/* 1 · Aufmacher. Am Handy folgt das Foto auf die Buttons, die Rubrikzeile steht darunter. */
+/* 1 · Aufmacher. Am Handy steht die Rubrikzeile ganz oben, damit der erste Bildschirm Name und Tätigkeit nennt.
+   Das Foto folgt auf die Buttons und den Satz für Partner. */
 .aufmacher { display: flex; flex-direction: column; padding-block: 0 clamp(3rem, 12vw, 4.5rem); }
-.aufmacher .gestrichen { margin-top: clamp(1.75rem, 7vw, 2.75rem); }
+.aufmacher .gestrichen { margin-top: 1.25rem; }
 .aufmacher h1 { margin-top: 1rem; }
 .aufmacher .unterzeile { margin-top: 1.25rem; }
 .aufmacher .aktionen { margin-top: 2rem; }
+.aufmacher__partner { margin-top: 1.25rem; font-size: 1rem; line-height: 1.5; color: var(--text-2); }
 .aufmacher__bild { order: 1; position: relative; margin: clamp(2.25rem, 9vw, 3rem) calc(-1 * var(--aussen)) 0; aspect-ratio: 4 / 5; background: var(--gedaempft); }
 .aufmacher__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ressort { order: 2; margin-top: 1rem; }
+.ressort { margin-top: clamp(1.75rem, 7vw, 2.75rem); }
 
 /* 3 · Über mich: Bild, dann Text */
 #ueber .zeile--bild { margin-top: clamp(1.75rem, 6vw, 2.5rem); }
@@ -341,6 +344,7 @@ html:has(.beitrag[open]) { overflow: hidden; }
 .echo__quelle { margin-top: 0.15rem; font-size: 1rem; color: var(--text-2); }
 .echo__quelle strong { color: var(--text); }
 .echo__quelle strong::after { content: ", "; font-weight: 400; color: var(--text-2); }
+.echo__ausgabe { margin-top: 0.15rem; font-size: 1rem; color: var(--text-2); }
 
 /* Fragen und Antworten */
 .frage { padding-block: 1.25rem 1.35rem; }
@@ -367,6 +371,7 @@ html:has(.beitrag[open]) { overflow: hidden; }
 .salbei .feld :is(input, select, textarea):hover, .salbei .feld [aria-invalid="true"] { border-color: var(--tinte); }
 
 /* Die Mail-Adresse bricht nur an der Trennstelle nach dem „@" um (siehe page.tsx), nicht mitten im Wort. */
+.kontakt__zusage { max-width: 30rem; margin-top: 0.75rem; }
 .kontakt__wege { order: -1; overflow-wrap: break-word; }
 /* Mail und Instagram: Die Klickfläche ist 44 px hoch. */
 .kontakt__wege a { display: inline-block; padding-block: 0.45rem; }
@@ -447,13 +452,15 @@ html:has(.beitrag[open]) { overflow: hidden; }
 
   /* 1 · Aufmacher: Das Foto steht im Rand, so groß wie das Porträt. Der Text daneben steht auf halber Höhe,
      dafür sorgen die beiden dehnbaren Zeilen oben und unten. Die Rubrikzeile steht unter dem Foto. */
-  .aufmacher { grid-template-rows: 1fr repeat(4, auto) 1fr auto; padding-block: clamp(2.75rem, 8.2vh, 4.75rem) clamp(2.5rem, 7vh, 4.5rem); }
+  /* Der Satz für Partner hat eine eigene Zeile unter den Buttons. In einer der dehnbaren Zeilen würde er beide strecken. */
+  .aufmacher { grid-template-rows: 1fr repeat(5, auto) 1fr auto; padding-block: clamp(2.75rem, 8.2vh, 4.75rem) clamp(2.5rem, 7vh, 4.5rem); }
   .aufmacher > .gestrichen { grid-row: 2; margin-top: 0; }
   .aufmacher > h1 { grid-row: 3; margin-top: 1.375rem; }
   .aufmacher > .unterzeile { grid-row: 4; margin-top: clamp(1.5rem, 3.6vh, 2.125rem); }
   .aufmacher > .aktionen { grid-row: 5; margin-top: clamp(1.75rem, 4.6vh, 2.625rem); }
-  .aufmacher > .aufmacher__bild { grid-row: 1 / 7; align-self: center; }
-  .aufmacher > .ressort { order: 0; grid-column: 1; grid-row: 7; margin-top: 0.9rem; padding-left: var(--aussen); text-align: right; }
+  .aufmacher > .aufmacher__partner { grid-row: 6; margin-top: clamp(0.75rem, 1.8vh, 1.125rem); }
+  .aufmacher > .aufmacher__bild { grid-row: 1 / 8; align-self: center; }
+  .aufmacher > .ressort { order: 0; grid-column: 1; grid-row: 8; margin-top: 0.9rem; padding-left: var(--aussen); text-align: right; }
 
   #ueber .zeile--bild { margin-top: var(--absatz); }
 

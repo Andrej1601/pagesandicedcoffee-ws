@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { buchkulturAusgabe, formate, fragen, instagramProfil, kontaktMail, stand, zahlen } from "@/inhalte";
 import { followerAnzahl, neuesteBeitraege } from "@/instagram";
 import { Kontaktformular, Menue, Zaehler } from "./interaktiv";
@@ -62,10 +63,12 @@ async function Kennzahlen() {
       <ul className="zahlen">
         {zahlen.map((z) => (
           <li key={z.label}>
-            <Zaehler wert={fest(z.automatisch && follower ? inTausend(follower) : z.zahl)} />
+            {/* Die Leerzeichen zwischen den Teilen sieht man nicht. Sie halten Zahl, Beschriftung und Zusatz auch als reinen Text
+                auseinander, etwa für Suchmaschinen und KI-Assistenten. Sonst stünde dort „Engagement Rateauf die Reichweite". */}
+            <Zaehler wert={fest(z.automatisch && follower ? inTausend(follower) : z.zahl)} />{" "}
             {/* Beschriftung und Zusatz gehören zusammen: am Desktop stehen sie rechts neben der Zahl, am Handy darunter. */}
             <span className="zahl__text">
-              <span className="label">{z.label}</span>
+              <span className="label">{z.label}</span>{" "}
               {z.zusatz ? <span className="zusatz">{z.zusatz}</span> : null}
             </span>
           </li>
@@ -213,9 +216,13 @@ export default function Startseite() {
         {/* 1 · Aussage. Im Rand steht ein Foto, so groß wie das Porträt in „Über mich". */}
         <section className="blatt" aria-labelledby="claim">
           <div className="seite aufmacher">
-            <p className="ressort">Literaturkritik auf Instagram</p>
+            {/* Die Rubrikzeile nennt Name und Tätigkeit. Am Handy steht sie ganz oben, am Desktop unter dem Foto. */}
+            <p className="ressort">Katharina Soennecken, Literaturkritik auf Instagram</p>
             <div className="gestrichen">
-              <p><s>Sterne-Logik.</s></p>
+              {/* „Gestrichen:" hört nur, wer die Seite vorgelesen bekommt oder als reinen Text liest. Ohne den Hinweis
+                  klängen die drei Zeilen wie eine Selbstbeschreibung. Er steht im ersten Absatz, damit die Zeitfolge
+                  der Animation (nth-child) gleich bleibt. */}
+              <p><span className="sr">Gestrichen: </span><s>Sterne-Logik.</s></p>
               <p><s>Farbschnitt-Fetisch.</s></p>
               <p><s>Meinung auf halber Lautstärke.</s></p>
             </div>
@@ -231,6 +238,8 @@ export default function Startseite() {
               <a className="btn btn--haupt" href="#kontakt" data-anfrage="mediakit">Mediakit anfragen</a>
               <a className="textlink" href={instagramProfil} target="_blank" rel="noopener">Zu Instagram</a>
             </p>
+            {/* Für alle, die nicht aus Instagram kommen: wofür man hier richtig ist. Der Satz stammt aus der Beschreibung der Seite. */}
+            <p className="aufmacher__partner">Kooperationen mit Verlagen, Marken und Agenturen.</p>
             <figure className="aufmacher__bild">
               <img
                 src="/bilder/sonnenblumen-960.webp"
@@ -240,6 +249,8 @@ export default function Startseite() {
                 height={1280}
                 alt="Aufgeschlagenes Buch mit Sonnenblumen"
                 decoding="async"
+                // Das Foto ist das größte Element im ersten Bildschirm. Der Browser holt es deshalb vor allen anderen Bildern.
+                fetchPriority="high"
               />
             </figure>
           </div>
@@ -298,8 +309,12 @@ export default function Startseite() {
                     {/* Das Titelbild ist Schmuck: Die erste Zeile des Beitrags steht schon als Text daneben. */}
                     {f.bild ? <img className="eintrag__bild" src={`/bilder/${f.bild}`} alt="" loading="lazy" decoding="async" /> : null}
                     <p className="eintrag__zahlen rand">
-                      {f.zahlen.split(" · ").map((teil) => (
-                        <span key={teil}>{teil}</span>
+                      {/* Das Leerzeichen vor dem zweiten Teil sieht man nicht. Es trennt die beiden Zahlen auch als reinen Text. */}
+                      {f.zahlen.split(" · ").map((teil, i) => (
+                        <Fragment key={teil}>
+                          {i > 0 ? " " : null}
+                          <span>{teil}</span>
+                        </Fragment>
                       ))}
                     </p>
                     <span className="eintrag__link">Beitrag auf Instagram ansehen</span>
@@ -365,7 +380,8 @@ export default function Startseite() {
                 <div className="leistung__inhalt">
                   <h3>Für deinen Kanal</h3>
                   <p className="leistung__text">
-                    UGC für deine Werbung, gedreht in meinem echten Alltag. Der Content erscheint nur bei dir.
+                    UGC für deine Werbung, gedreht in meinem echten Alltag. Der Content erscheint nur bei dir. Beispiele
+                    schicke ich dir mit dem Mediakit.
                   </p>
                 </div>
                 <ul className="leistung__formate rand">
@@ -450,9 +466,12 @@ export default function Startseite() {
                 </blockquote>
                 <p className="label echo__rubrik">Medienecho</p>
                 <p className="echo__quelle">
-                  <strong><a href={buchkulturAusgabe} target="_blank" rel="noopener">Buchkultur</a></strong>
+                  {/* Das Komma kommt aus dem CSS. Das Leerzeichen trennt Name und Zeile auch als reinen Text. */}
+                  <strong><a href={buchkulturAusgabe} target="_blank" rel="noopener">Buchkultur</a></strong>{" "}
                   <span>Porträt im Heft und auf Instagram</span>
                 </p>
+                {/* Ausgabe, Seite und Titel stehen auch in den strukturierten Daten oben (subjectOf). Ändert sich etwas, beide Stellen anpassen. */}
+                <p className="echo__ausgabe">Ausgabe 228, Seite 71: Die Welt von Bookstagram</p>
               </div>
               <figure className="tafel rand">
                 <img
@@ -492,7 +511,10 @@ export default function Startseite() {
         <section id="kontakt" className="blatt salbei" aria-labelledby="kontakt-titel">
           <div className="seite">
             <div className="zeile">
-              <h2 id="kontakt-titel">Schreib mir.</h2>
+              <div>
+                <h2 id="kontakt-titel">Schreib mir.</h2>
+                <p className="kontakt__zusage">Das Mediakit schicke ich dir per Mail, meist innerhalb von zwei Werktagen.</p>
+              </div>
               <p className="marke rand">Kontakt</p>
             </div>
             <div className="zeile zeile--bild kontakt">
