@@ -32,7 +32,9 @@ const MAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DANKE = "Danke dir. Deine Nachricht ist angekommen.";
 const PANNE = "Deine Nachricht ist nicht angekommen. Schreib mir bitte direkt an katharina@pagesandicedcoffee.de.";
 
-/* Einfache Bremse je Absender-IP: höchstens fünf Anfragen in zehn Minuten. Liegt nur im Arbeitsspeicher. */
+/* Einfache Bremse je Absender-IP: höchstens fünf Anfragen in zehn Minuten. Liegt nur im Arbeitsspeicher.
+   Zehn Minuten nach der letzten Anfrage verschwindet die IP-Adresse wieder, so steht es in der Datenschutzerklärung. */
+const ZEHN_MINUTEN = 10 * 60_000;
 const versuche = new Map<string, number[]>();
 /* Obergrenze für alle zusammen: höchstens 30 Anfragen pro Stunde. Schützt das Postfach vor Überflutung. */
 const gesamt: number[] = [];
@@ -98,20 +100,25 @@ export async function POST(request: Request) {
 
   const ip = (request.headers.get("x-forwarded-for") ?? "unbekannt").split(",")[0].trim();
   const jetzt = Date.now();
-  const letzte = (versuche.get(ip) ?? []).filter((zeit) => jetzt - zeit < 10 * 60_000);
+  const letzte = (versuche.get(ip) ?? []).filter((zeit) => jetzt - zeit < ZEHN_MINUTEN);
   if (letzte.length >= 5) return nein(429);
   // Die Absender-IP lässt sich fälschen. Deshalb gilt zusätzlich eine Obergrenze für alle zusammen.
   while (gesamt.length > 0 && jetzt - gesamt[0] >= 60 * 60_000) gesamt.shift();
   if (gesamt.length >= 30) return nein(429);
   gesamt.push(jetzt);
-  // Die Liste bleibt klein: abgelaufene Einträge fliegen raus, bei Überfüllung wird sie geleert.
-  if (versuche.size > 500) {
-    for (const [adresse, zeiten] of versuche) {
-      if (zeiten.every((zeit) => jetzt - zeit >= 10 * 60_000)) versuche.delete(adresse);
-    }
-    if (versuche.size > 2000) versuche.clear();
+  // Abgelaufene Einträge fliegen bei jeder Anfrage raus. Bei Überfüllung wird die Liste ganz geleert.
+  for (const [adresse, zeiten] of versuche) {
+    if (zeiten.every((zeit) => jetzt - zeit >= ZEHN_MINUTEN)) versuche.delete(adresse);
   }
+  if (versuche.size > 2000) versuche.clear();
   versuche.set(ip, [...letzte, jetzt]);
+  // Auch wenn danach keine Anfrage mehr kommt: Zehn Minuten nach dieser Anfrage ist der Eintrag abgelaufen und wird gelöscht.
+  // Kam inzwischen eine weitere Anfrage von derselben Adresse, bleibt sie, bis deren eigene Frist abläuft.
+  setTimeout(() => {
+    const noch = (versuche.get(ip) ?? []).filter((zeit) => Date.now() - zeit < ZEHN_MINUTEN);
+    if (noch.length > 0) versuche.set(ip, noch);
+    else versuche.delete(ip);
+  }, ZEHN_MINUTEN);
 
   const name = einzeilig(feld(daten, "name"));
   const email = einzeilig(feld(daten, "email"));
