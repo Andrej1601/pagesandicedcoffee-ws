@@ -1,0 +1,37 @@
+{
+  "titel": "Datenschutz",
+  "abschnitte": [
+    {
+      "titel": "Kurz gesagt",
+      "text": "Diese Seite setzt keine Cookies, misst keine Besuche und lädt nichts von fremden Servern. Schriften und Bilder liegen auf meinem eigenen Server. Persönliche Daten bekomme ich nur, wenn du mir schreibst."
+    },
+    {
+      "titel": "Wer verantwortlich ist",
+      "text": "Katharina Soennecken\nAnschrift wie im Impressum\nE-Mail: katharina@pagesandicedcoffee.de"
+    },
+    {
+      "titel": "Wenn du die Seite aufrufst",
+      "text": "Meine Seite liegt bei der Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Zypern. Beim Aufruf verarbeitet der Server technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, Browser und Betriebssystem sowie die Seite, von der du kommst. Ohne diese Daten kann der Server die Seite nicht ausliefern und nicht vor Angriffen schützen.\n\nRechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist der sichere und stabile Betrieb der Seite.\n\nHostinger arbeitet in meinem Auftrag und nur nach meiner Weisung. Grundlage ist der Vertrag zur Auftragsverarbeitung von Hostinger (Art. 28 DSGVO). Die Zugriffsprotokolle bewahrt Hostinger nach eigener Angabe bis zu sieben Tage auf.\n\nPRÜFEN: Serverstandort aus dem Hostinger-Panel eintragen (steht bei den Tarifdetails)."
+    },
+    {
+      "titel": "Wenn du mir über das Formular schreibst",
+      "text": "Das Formular fragt nach deinem Namen, deiner E-Mail-Adresse, auf Wunsch nach Verlag, Firma oder Agentur, nach deinem Anliegen und deiner Nachricht. Diese Angaben kommen als E-Mail in meinem Postfach bei Hostinger an. Die Postfächer liegen nach Angabe von Hostinger in Rechenzentren in Frankreich und Deutschland. Die Website selbst speichert nichts, und kein weiterer Dienst ist beteiligt.\n\nIch nutze die Angaben nur, um deine Anfrage zu beantworten und eine Zusammenarbeit vorzubereiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um eine mögliche Zusammenarbeit geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist es, Anfragen zu beantworten.\n\nZum Schutz vor Spam enthält das Formular ein verstecktes Feld und prüft, wie schnell es abgeschickt wird. Außerdem zählt der Server kurzzeitig, wie viele Anfragen von einer IP-Adresse kommen. Diese Zählung liegt nur im Arbeitsspeicher, der Server speichert sie nicht dauerhaft. Ein Captcha oder ein fremder Dienst kommt nicht zum Einsatz.\n\nIch lösche deine Nachricht, wenn die Anfrage erledigt ist. Kommt eine Zusammenarbeit zustande, bewahre ich den Schriftwechsel so lange auf, wie es die gesetzlichen Aufbewahrungsfristen verlangen."
+    },
+    {
+      "titel": "Wenn du mir eine E-Mail schreibst",
+      "text": "Schreibst du mir direkt, verarbeite ich deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dir zu antworten. Für Rechtsgrundlage und Löschung gilt dasselbe wie beim Formular."
+    },
+    {
+      "titel": "Links zu Instagram",
+      "text": "Die Links zu meinem Profil und zu einzelnen Beiträgen sind gewöhnliche Links. Erst wenn du einen davon anklickst, verlässt du meine Seite, und Instagram verarbeitet deine Daten nach seinen eigenen Regeln. Vorher fließt nichts dorthin.\n\nBilder, Videos und Texte meiner neuesten Beiträge holt mein Server selbst, Bilder und Texte über den Dienst Behold, Videos direkt von Instagram. Er liefert sie von meiner eigenen Domain aus, auch im Fenster, das sich beim Klick auf einen Beitrag öffnet. Dein Browser nimmt dabei keine Verbindung zu Instagram oder Behold auf, und mein Server gibt keine Daten von dir an sie weiter."
+    },
+    {
+      "titel": "Deine Rechte",
+      "text": "Du kannst von mir Auskunft über deine gespeicherten Daten verlangen (Art. 15 DSGVO), sie berichtigen lassen (Art. 16), löschen lassen (Art. 17) oder ihre Verarbeitung einschränken lassen (Art. 18). Du kannst sie in einem gängigen Format bekommen (Art. 20) und der Verarbeitung widersprechen, soweit sie auf einem berechtigten Interesse beruht (Art. 21). Schreib mir dafür an katharina@pagesandicedcoffee.de.\n\nDu kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).\n\nPRÜFEN: zuständige Aufsichtsbehörde nach meinem Wohnsitz nennen."
+    },
+    {
+      "titel": "Was noch dazugehört",
+      "text": "Du musst mir keine Daten geben. Ohne Namen, E-Mail-Adresse und Nachricht kann ich eine Anfrage aber nicht beantworten. Eine automatisierte Entscheidung oder ein Profiling findet nicht statt.\n\nStand: November 2026"
+    }
+  ]
+}

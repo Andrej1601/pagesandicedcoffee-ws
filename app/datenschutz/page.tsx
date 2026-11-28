@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
-import content from "../../src/content.json";
-import { absoluteUrl } from "../../src/seo";
-import LegalPage from "../../src/legal-page";
+import datenschutz from "@/recht/datenschutz.json";
+import { Rechtsseite } from "../rahmen";
 
+/* Entwurf, abgeleitet aus den tatsächlichen Datenflüssen. Stellen mit „PRÜFEN:" müssen vor dem Start geklärt sein. */
 export const metadata: Metadata = {
-  title: `Datenschutz – pagesandicedcoffee`,
-  description: "Datenschutzerklaerung von pagesandicedcoffee.",
-  alternates: {
-    canonical: "/datenschutz",
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
-  openGraph: {
-    title: `Datenschutz – pagesandicedcoffee`,
-    description: "Datenschutzerklaerung von pagesandicedcoffee.",
-    url: absoluteUrl("/datenschutz"),
-  },
+  title: "Datenschutz",
+  // Eigene Beschreibung für Suchergebnisse, damit hier nicht der Text der Startseite steht.
+  description: "Datenschutzerklärung von pagesandicedcoffee: welche Daten die Seite verarbeitet und welche Rechte du hast.",
+  alternates: { canonical: "/datenschutz" },
 };
 
-export default function DatenschutzPage() {
-  const { title, sections } = content.legal.datenschutz;
-  return <LegalPage title={title} sections={sections} />;
+export default function Datenschutz() {
+  return <Rechtsseite titel={datenschutz.titel} abschnitte={datenschutz.abschnitte} />;
 }

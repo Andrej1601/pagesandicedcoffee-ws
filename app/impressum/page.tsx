@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
-import content from "../../src/content.json";
-import { absoluteUrl } from "../../src/seo";
-import LegalPage from "../../src/legal-page";
+import impressum from "@/recht/impressum.json";
+import { Rechtsseite } from "../rahmen";
 
+/* Der Text ist aus der bisherigen Seite übernommen und liegt in recht/impressum.json. Drei Änderungen (28.11.2026):
+   Komma statt Gedankenstrich zwischen „pagesandicedcoffee" und dem Namen, weil die Seite keine Gedankenstriche verwendet,
+   der Name klein geschrieben wie die Wortmarke, und die Domain-Adresse statt des privaten Postfachs,
+   wie im Kontakt und in der Datenschutzerklärung. */
 export const metadata: Metadata = {
-  title: `Impressum – pagesandicedcoffee`,
-  description: "Impressum von pagesandicedcoffee.",
-  alternates: {
-    canonical: "/impressum",
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
-  openGraph: {
-    title: `Impressum – pagesandicedcoffee`,
-    description: "Impressum von pagesandicedcoffee.",
-    url: absoluteUrl("/impressum"),
-  },
+  title: "Impressum",
+  // Eigene Beschreibung für Suchergebnisse, damit hier nicht der Text der Startseite steht.
+  description: "Impressum von pagesandicedcoffee: Anbieterin, Anschrift und Kontakt.",
+  alternates: { canonical: "/impressum" },
 };
 
-export default function ImpressumPage() {
-  const { title, sections } = content.legal.impressum;
-  return <LegalPage title={title} sections={sections} />;
+export default function Impressum() {
+  return <Rechtsseite titel={impressum.titel} abschnitte={impressum.abschnitte} />;
 }

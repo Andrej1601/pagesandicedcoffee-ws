@@ -1,70 +1,599 @@
-@import "tailwindcss";
+/* Hallmark · checked: 2026-11-28 · genre: editorial (inferred) · copy: verbatim
+ * floor: 0 FAIL (58 als Hinweis, weil der Wortlaut fest ist) · fixed: 3 (48, 49b, 25) · structural: printed (14/44d, 23, 42, 54, 58, 77)
+ * finish-review: fix, 2 behoben (Grundlinie der Kontaktwege ab 72rem, geschütztes Leerzeichen in „8 %“), 1 von der Inhaberin entschieden („28k“ statt „28,0k“, behoben)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 49b · zwei Zeilen, Umbruch nur nach dem @ · katharina@pagesandicedcoffee.de lässt sich nicht kürzen und passt bei 320 px nicht in eine Zeile */
+/* Hallmark · dismissed 28a · page.tsx:15 ist der Instagram-Streifen unter dem ersten Bildschirm, das LCP ist das Hero-Foto und lädt ohne lazy */
+/* Hallmark · answered F8 · die Linie unter der Kopfzeile erscheint auf den ersten 5rem Scrollweg als Zustand, gezogen werden allein die Haarlinien */
+
+/* pagesandicedcoffee.de · Aufbau „Kritische Ausgabe"
+   Links ein Rand, rechts der Satzspiegel, dazwischen eine senkrechte Haarlinie auf einem Drittel der Breite.
+   Farben und Schriften aus dem Corporate Design. Die Datei beginnt mit dem Handy, die zweispaltige
+   Fassung steht unter „Ab 56 rem". Bewegung steht am Ende. */
 
 :root {
-  color-scheme: dark light;
-  --sage-deep: #aeb9a1;
-  --sage-mid: #aeb9a1;
-  --cream: #f8f5ef;
-  --cream-dark: #f0ede6;
-  --forest: #1a1f1a;
-  --accent-yellow: #fbfea5;
-  --font-serif: var(--font-playfair, "Playfair Display", "Georgia", serif);
-  --font-sans: var(--font-inter, "Inter", system-ui, -apple-system, sans-serif);
+  --bg: #F8F6F1;
+  --flaeche: #FFFDF8;                                       /* Formularfelder, Menü */
+  --gedaempft: #EFEBE1;                                     /* Grund hinter ladenden Bildern */
+  --text: #2B2A27;
+  --text-2: #4A4945;
+  --meta: #6B6A64;
+  --gestrichen: #8A8880;
+  --linie: #D9D4C7;
+  --linie-2: #E4DFD3;
+  --chip: #B9B39F;
+  --gelb: #F3EFB8;
+  --salbei: #56664A;
+  --reaktion: var(--salbei);                                /* Farbe für Hover und Fokus. Auf dunklem Grund und auf Salbei ist es das Gelb */
+  --linie-band: rgb(43 42 39 / 0.18);                       /* Linie im gelben Band: Textfarbe mit 18 % Deckkraft */
+
+  /* Feste Werte für das dunkle Kapitel und den Schluss auf Salbei. Die Flächen vertauschen --bg, --text und Co.,
+     diese hier bleiben überall gleich. So steht jede Farbe nur hier und nirgends sonst in der Datei. */
+  --tinte: #2B2A27;                                         /* die Textfarbe des CD, auch dort, wo --text hell ist */
+  --papier: #F8F6F1;                                        /* das Papier, auch dort, wo --bg dunkel ist */
+  --papier-2: #E4DFD3;                                      /* Nebentext im dunklen Kapitel, gedrückter gelber Button */
+  --papier-3: #EDEBE0;                                      /* Nebentext und Beschriftungen auf Salbei */
+  --stein: #B9B39F;                                         /* Beschriftungen im dunklen Kapitel */
+  --schiefer: #3A3935;                                      /* Grund hinter ladenden Bildern im dunklen Kapitel */
+  --gedaempft-fest: #EFEBE1;                                /* gesperrter Button auf den Flächen */
+  --meta-fest: #6B6A64;                                     /* Schrift des gesperrten Buttons auf den Flächen */
+
+  --display: var(--font-display), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --lese: var(--font-lese), Georgia, "Times New Roman", serif;
+
+  --fs-h1: clamp(3.25rem, 19vw, 7rem);                      /* Handy: 52 bis 112 px */
+  --fs-gestrichen: clamp(1.5rem, 1.1rem + 1.5vw, 2.125rem); /* 24 bis 34 px */
+  --fs-unterzeile: clamp(1.375rem, 1rem + 1.2vw, 1.9375rem);/* 22 bis 31 px */
+  --fs-h2: clamp(2.25rem, 1.35rem + 2.9vw, 4rem);           /* 36 bis 64 px */
+  --fs-zitat-gross: clamp(2.5rem, 1.3rem + 4.4vw, 5.25rem); /* 40 bis 84 px */
+  --fs-zitat: clamp(1.5rem, 1.1rem + 1.5vw, 2.375rem);      /* 24 bis 38 px */
+  --fs-zahl: clamp(4.75rem, 25vw, 7.25rem);                 /* Handy: 76 bis 116 px. Ab 56 rem größer, siehe dort */
+
+  --aussen: clamp(1rem, 3.9vw, 3.5rem);                     /* Abstand zum Bildschirmrand */
+  --steg: clamp(1.25rem, 2.5vw, 2.25rem);                   /* Abstand zwischen Rand, Linie und Satzspiegel */
+  --satzspiegel: 54rem;                                     /* größte Breite des Satzspiegels */
+  --kopf: 4.75rem;
+  --abstand: clamp(4rem, 2.25rem + 7vw, 8.5rem);            /* Luft über und unter einem Abschnitt */
+  --absatz: clamp(2.25rem, 1.5rem + 3vw, 4rem);             /* Luft zwischen Überschrift und Inhalt */
+  --fuge: 0.25rem;                                          /* Abstand zwischen Bildern einer Reihe */
+  /* Die senkrechte Linie steht auf einem Drittel der Seitenbreite, genau in der Mitte einer Bildfuge.
+     Eine Reihe aus sechs oder aus drei gleich breiten Bildern hat dort eine Fuge. So läuft die Linie
+     zwischen den Bildern durch, statt unter ihnen zu verschwinden. 100cqw ist die Breite von <main>. */
+  --linie-x: calc(100cqw / 3 - var(--fuge) / 6 - 0.5px);
+
+  /* Bewegung: Werte aus dem Skill transitions-dev (Motion-Tokens). Quelle für Dauer und Kurven im CSS.
+     Die Abfolge im Hero (Verzögerungen) steht am Ende der Datei, die Dauer des Zählers in interaktiv.tsx. */
+  --duration-quick: 150ms;       /* Farbwechsel bei Hover, Fehlermeldung */
+  --duration-fast: 250ms;        /* Menü öffnen */
+  --duration-very-slow: 500ms;   /* Betonung: Linie, Streichung und Textmarker im Hero, Bestätigung */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --distance-medium: 12px;
+  --scale-medium: 0.97;
+  --blur-medium: 3px;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--kopf);
+  scrollbar-color: var(--chip) var(--bg);
+  overflow-x: clip;
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Auf sehr breiten Bildschirmen wächst die ganze Seite mit. */
+@media (min-width: 100rem) { html { font-size: clamp(100%, 0.6rem + 0.4vw, 125%); } }
 
-html,
+/* Breiter als 2560 px wird die Seite nicht. Darüber steht sie mittig auf dem Papier. */
 body {
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: var(--cream);
-  color: var(--forest);
-  font-family: var(--font-sans);
-  font-weight: 300;
-  line-height: 1.8;
+  max-width: 2560px;
+  margin: 0 auto;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.125rem/1.65 var(--lese);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html { background: var(--bg); }
+/* Macht die Breite der Seite als Einheit cqw verfügbar. Daran hängt die Lage der senkrechten Linie. */
+main { container-type: inline-size; }
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+strong { font-weight: 500; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.26em; }
+a:hover { color: var(--reaktion); }
+:focus-visible { outline: 2px solid var(--reaktion); outline-offset: 3px; }
+::selection { background: var(--gelb); color: var(--text); }
+/* Formularfelder sind überall hell. Schreibmarke und Auswahlfarbe bleiben deshalb immer Salbei. */
+input, select, textarea { caret-color: var(--salbei); accent-color: var(--salbei); }
+
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Schrift */
+h1 { font: 500 var(--fs-h1)/0.88 var(--display); letter-spacing: -0.015em; min-width: 0; }
+h1 .umbruch { display: block; white-space: nowrap; }
+h2 { max-width: 15em; font: 500 var(--fs-h2)/1.02 var(--display); letter-spacing: -0.005em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p, dd, figcaption { text-wrap: pretty; }
+
+.gestrichen { font: 500 var(--fs-gestrichen)/1.28 var(--display); color: var(--gestrichen); }
+.gestrichen s { text-decoration-line: line-through; text-decoration-thickness: 0.045em; }
+/* Textmarker: ein gelber Strich hinter den Buchstaben der Überschrift, mit schrägen Enden wie von einer Keilspitze.
+   Er kommt nur hier vor. */
+.marker { position: relative; z-index: 0; }
+.marker::before { content: ""; position: absolute; z-index: -1; inset: auto -0.05em 0.19em -0.04em; height: 0.56em; background: var(--gelb); transform: skewX(-9deg); }
+.unterzeile { font: italic 500 var(--fs-unterzeile)/1.25 var(--display); }
+.zusammen { display: inline-block; }
+/* Beschriftungen und alles, was im Rand steht: Leseschrift, eine Stufe kleiner. */
+.label, .marke, .ressort { font: 400 0.9375rem/1.4 var(--lese); color: var(--meta); }
+.zusatz { display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--meta); }
+.stand { font: italic 500 1.0625rem/1.3 var(--display); color: var(--meta); }
+.fliess { max-width: 34rem; hyphens: auto; }
+.fliess p + p { margin-top: 1.1em; }
+/* Initial über drei Zeilen. Browser ohne initial-letter bekommen denselben Buchstaben als Float. */
+.fliess--initial > p:first-child::first-letter { float: left; padding: 0.05em 0.09em 0 0; font: 500 5.5em/0.74 var(--display); }
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .fliess--initial > p:first-child::first-letter { float: none; padding: 0; margin-right: 0.07em; font: 500 1em/1 var(--display); -webkit-initial-letter: 3; initial-letter: 3; }
 }
 
-* {
-  box-sizing: border-box;
+/* Kopfzeile */
+.kopf { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--linie-2); }
+.kopf__innen { height: var(--kopf); padding-inline: var(--aussen); display: flex; align-items: center; gap: clamp(0.5rem, 2vw, 2rem); }
+.wortmarke { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; margin-right: auto; font: 600 1.5rem/1 var(--display); text-decoration: none; }
+/* Das Siegel steht links neben der Wortmarke. Es ist das einzige runde Element der Seite. */
+.siegel { flex: none; width: 2.75rem; height: 2.75rem; }
+.navi { display: none; gap: clamp(1rem, 2vw, 1.75rem); }
+.navi a, .menue__liste a { font: 400 0.9375rem/1 var(--lese); text-decoration: none; }
+.navi a { padding-block: 1rem; }
+
+/* Die Klickfläche des Menüs ist 44 px breit und ragt in den Seitenrand. So schließt das Symbol bündig ab. */
+.menue { position: relative; margin-right: -0.6875rem; }
+.menue summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; list-style: none; cursor: pointer; }
+.menue summary::-webkit-details-marker { display: none; }
+.menue summary svg { width: 1.375rem; height: 1.375rem; }
+.menue__liste { position: absolute; right: 0.6875rem; top: calc(100% + 0.5rem); display: grid; min-width: 14rem; padding: 0.5rem; background: var(--flaeche); border: 1px solid var(--linie); }
+.menue__liste a { padding: 1rem; }
+
+/* Buttons und Textlinks: eckig */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 1.625rem; border: 1px solid transparent; border-radius: 0; background: none; color: var(--text); font: 500 0.9375rem/1 var(--lese); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn--haupt { background: var(--text); color: var(--bg); }
+.btn--haupt:hover { background: var(--salbei); color: var(--bg); }
+.btn--haupt:active { background: var(--text-2); }
+.btn--gelb { min-height: 2.75rem; padding: 0 1.25rem; background: var(--gelb); }
+.btn--gelb:hover { background: var(--text); color: var(--bg); }
+.btn--gelb:active { background: var(--text-2); color: var(--bg); }
+.btn[disabled], .btn[disabled]:hover { background: var(--gedaempft); color: var(--meta); cursor: default; }
+.textlink { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+
+/* Die Seite: am Handy eine Spalte mit Seitenrand, ab 56 rem Rand und Satzspiegel */
+.seite { position: relative; margin-inline: var(--aussen); padding-block: var(--abstand); }
+.marke { display: none; }
+.zeile + .zeile, .zeile + .register, .zeile + .leistungen, .zeile + .fragen { margin-top: var(--absatz); }
+.zeile--bild { display: flex; flex-direction: column; }
+
+/* Tafeln: Fotos ohne Rahmen und ohne runde Ecken, im Anschnitt. Am Handy über die ganze Breite. */
+.tafel { order: -1; margin: 0 calc(-1 * var(--aussen)) clamp(1.75rem, 6vw, 2.5rem); background: var(--gedaempft); }
+.tafel img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Haarlinien im Satzspiegel. Jede beginnt an der senkrechten Linie. */
+.eintrag, .leistung, .frage, .stimme { position: relative; }
+.eintrag::before, .leistung::before, .frage::before, .stimme::before,
+.register > li:last-child .eintrag::after, .leistung:last-child::after, .frage:last-child::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--linie);
+}
+.register > li:last-child .eintrag::after, .leistung:last-child::after, .frage:last-child::after { top: auto; bottom: 0; }
+
+/* 1 · Aufmacher. Am Handy folgt das Foto auf die Buttons, die Rubrikzeile steht darunter. */
+.aufmacher { display: flex; flex-direction: column; padding-block: 0 clamp(3rem, 12vw, 4.5rem); }
+.aufmacher .gestrichen { margin-top: clamp(1.75rem, 7vw, 2.75rem); }
+.aufmacher h1 { margin-top: 1rem; }
+.aufmacher .unterzeile { margin-top: 1.25rem; }
+.aufmacher .aktionen { margin-top: 2rem; }
+.aufmacher__bild { order: 1; position: relative; margin: clamp(2.25rem, 9vw, 3rem) calc(-1 * var(--aussen)) 0; aspect-ratio: 4 / 5; background: var(--gedaempft); }
+.aufmacher__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ressort { order: 2; margin-top: 1rem; }
+
+/* 3 · Über mich: Bild, dann Text */
+#ueber .zeile--bild { margin-top: clamp(1.75rem, 6vw, 2.5rem); }
+
+/* 4 · Formate als Register: Rubrik, erste Zeile des Beitrags, ein Satz, Zahlen */
+.eintrag { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem 1.6rem; text-decoration: none; }
+.eintrag:hover { color: inherit; }
+.eintrag h3 { font: 600 1.625rem/1.1 var(--display); letter-spacing: 0.04em; }
+.eintrag__hook { margin-top: 0.6rem; font: italic 500 clamp(1.375rem, 1.05rem + 1.3vw, 1.9375rem)/1.2 var(--display); }
+.eintrag__satz { margin-top: 0.6rem; max-width: 40rem; font-size: 1.0625rem; line-height: 1.55; color: var(--text-2); }
+.eintrag__zahlen { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.5; color: var(--meta); }
+.eintrag__link { justify-self: start; margin-top: 0.75rem; font-size: 0.9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.eintrag:hover h3, .eintrag:hover .eintrag__link { color: var(--reaktion); }
+/* Mit Titelbild: klein und eckig rechts am Eintrag. */
+.eintrag--bild { grid-template-columns: minmax(0, 1fr) 4.5rem; column-gap: 1rem; }
+.eintrag--bild > * { grid-column: 1; }
+.eintrag--bild .eintrag__bild { grid-column: 2; grid-row: 1 / span 3; align-self: start; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--gedaempft); }
+
+/* Bildreihen von Rand zu Rand: die neuesten Instagram-Beiträge und die Einblicke.
+   Ab 56 rem läuft die senkrechte Linie durch eine ihrer Fugen. Deshalb haben die Reihen keinen eigenen Grund. */
+.raster, .einblicke { display: grid; gap: var(--fuge); margin-inline: calc(-1 * var(--aussen)); }
+.raster { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 7vw, 5rem); }
+.raster a { display: block; background: var(--gedaempft); }
+.raster img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.formate__alle { margin-top: 1.25rem; }
+
+/* Beitragsfenster (seit 28.11.2026): Ein Klick auf eine Kachel im Instagram-Streifen öffnet den Beitrag auf der Seite.
+   Ein natives <dialog>, am Handy über den ganzen Bildschirm, ab 56 rem ein Fenster mit dem Bild links und dem Text rechts.
+   Flach und eckig wie die Seite, auf Papier. Dahinter liegt die Textfarbe des CD zu 85 %. --r ist das Seitenverhältnis
+   des Beitrags (4:5 für Bilder, 9:16 für Reels), gesetzt in app/beitragsfenster.tsx. */
+html:has(.beitrag[open]) { overflow: hidden; }
+.beitrag { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: var(--bg); color: var(--text); }
+.beitrag::backdrop { background: color-mix(in srgb, var(--tinte) 85%, transparent); }
+/* Am Handy: oben die feste Kopfzeile, darunter rollt der Inhalt. */
+.beitrag__rahmen { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+.beitrag__inhalt { overflow-y: auto; overscroll-behavior: contain; }
+.beitrag__kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--kopf); padding-inline: var(--aussen); background: var(--bg); border-bottom: 1px solid var(--linie-2); }
+/* Knöpfe im Fenster: 44 px, das Zeichen im selben Strich wie das Menü. */
+.beitrag__knopf { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: var(--bg); color: var(--text); cursor: pointer; }
+.beitrag__knopf:hover { color: var(--reaktion); }
+.beitrag__knopf svg { width: 1.375rem; height: 1.375rem; }
+.beitrag__kopf .beitrag__knopf { margin-right: -0.6875rem; }
+.beitrag__medien { position: relative; aspect-ratio: var(--r, 0.8); background: var(--gedaempft); }
+/* Alle Bilder eines Albums nebeneinander. Am Handy wischt man, sonst blättern die Pfeile. */
+.beitrag__leiste { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.beitrag__leiste::-webkit-scrollbar { display: none; }
+.beitrag__bild { min-width: 0; height: 100%; scroll-snap-align: start; }
+.beitrag__bild :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--gedaempft); }
+.beitrag__blaettern { position: absolute; top: 50%; translate: 0 -50%; }
+.beitrag__blaettern--zurueck { left: 0.75rem; }
+.beitrag__blaettern--vor { right: 0.75rem; }
+.beitrag__blaettern[aria-disabled="true"] { color: var(--meta); cursor: default; }
+/* Auf dem Foto liegt der Fokusrahmen innen auf dem Papier des Knopfs, damit er auf jedem Bild sichtbar bleibt. */
+.beitrag__blaettern:focus-visible { outline-offset: -5px; }
+.beitrag__stelle { padding: 0.75rem var(--aussen) 0; }
+.beitrag__text { max-width: 34rem; padding: 1.5rem var(--aussen) 2.5rem; hyphens: auto; }
+.beitrag__text p + p { margin-top: 1em; }
+.beitrag__text .beitrag__link { margin-top: 1.75rem; }
+
+@media (min-width: 56rem) {
+  /* Das Fenster ist so hoch wie möglich, höchstens 52rem. Das Bild nimmt die volle Höhe, der Text die übrige Breite. */
+  .beitrag { --h: min(100dvh - 2 * var(--aussen), 52rem); width: min(100% - 2 * var(--aussen), var(--h) * var(--r, 0.8) + 30rem); height: var(--h); margin: auto; overflow: hidden; }
+  .beitrag__rahmen { grid-template-columns: minmax(0, calc(var(--h) * var(--r, 0.8))) minmax(18rem, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  .beitrag__inhalt { display: contents; }
+  .beitrag__medien { grid-column: 1; grid-row: 1 / -1; align-self: center; width: 100%; }
+  .beitrag__kopf { grid-column: 2; grid-row: 1; padding-inline: var(--steg); border-bottom: 0; }
+  .beitrag__stelle { grid-column: 2; grid-row: 2; padding: 0 var(--steg); }
+  .beitrag__text { grid-column: 2; grid-row: 3; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem var(--steg) 2rem; }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* 5 · Gelbes Band: die große gelbe Fläche der Seite. Gelb tragen sonst nur der Textmarker und Buttons:
+   der in der Kopfzeile und die Hauptbuttons im dunklen Kapitel und auf Salbei. */
+.band { background: var(--gelb); }
+.band ::selection { background: var(--text); color: var(--gelb); }
+.band__zitat { max-width: 11.5em; font: 500 var(--fs-zitat-gross)/1.02 var(--display); letter-spacing: -0.01em; }
+.band__unter { margin-top: 1.25rem; font: italic 500 clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem)/1.25 var(--display); }
+.band__text { max-width: 30rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--linie-band); line-height: 1.55; }
+
+/* 6 · Zusammenarbeit: drei Zeilen mit Linien. Zahlen und Button folgen im dunklen Kapitel. */
+.kreis { margin-top: 1.25rem; font: italic 500 clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem)/1.3 var(--display); }
+.kreis li, .leistung__formate li { display: inline; }
+.kreis li + li::before, .leistung__formate li + li::before { content: ", "; }
+.leistung { padding-block: 1.5rem 1.6rem; }
+.leistung h3 { font: 600 clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem)/1.1 var(--display); }
+.leistung__text { max-width: 30rem; margin-top: 0.5rem; }
+.leistung__formate { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--meta); }
+
+/* 7 · Das dunkle Kapitel: Zahlen, Button, Stimmen, Einblicke und Medienecho stehen auf der Textfarbe des CD.
+   Der Bereich vertauscht nur die Farbwerte. Alles darin (Schrift, Linien, Buttons, Bildgrund) folgt von selbst.
+   Kontrast der Schrift auf diesem Grund: 13,3 zu 1, der Beschriftungen: 6,8 zu 1. */
+.dunkel {
+  --bg: var(--tinte);                       /* die Textfarbe des CD als Grund */
+  --text: var(--papier);                    /* das Papier als Schrift */
+  --text-2: var(--papier-2);
+  --meta: var(--stein);
+  --linie: color-mix(in srgb, var(--papier) 22%, transparent);
+  --linie-2: color-mix(in srgb, var(--papier) 14%, transparent);
+  --gedaempft: var(--schiefer);
+  --reaktion: var(--gelb);
+  background: var(--bg);
+  color: var(--text);
 }
 
-img {
-  display: block;
-  max-width: 100%;
+/* Auf dunklem Grund und auf Salbei ist der Hauptbutton gelb. Er ist dort der einzige gelbe Gegenstand. */
+:is(.dunkel, .salbei) ::selection { background: var(--gelb); color: var(--tinte); }
+:is(.dunkel, .salbei) .btn--haupt { background: var(--gelb); color: var(--tinte); }
+:is(.dunkel, .salbei) .btn--haupt:hover { background: var(--papier); color: var(--tinte); }
+:is(.dunkel, .salbei) .btn--haupt:active { background: var(--papier-2); color: var(--tinte); }
+:is(.dunkel, .salbei) .btn[disabled], :is(.dunkel, .salbei) .btn[disabled]:hover { background: var(--gedaempft-fest); color: var(--meta-fest); }
+
+/* Die Zahlen eröffnen das Kapitel: jede sehr groß in einer eigenen Zeile, darunter eine Linie.
+   Am Handy steht die Beschriftung unter der Zahl, ab 56 rem rechts daneben auf ihrer Grundlinie. */
+.zahlen li { padding-block: 0.9rem 1.2rem; border-bottom: 1px solid var(--linie); }
+.zahlen li:first-child { padding-top: 0; }
+.zahl { display: block; font: 500 var(--fs-zahl)/0.92 var(--display); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.zahl__text { display: block; margin-top: 0.55rem; }
+.zahlen .label { display: block; font-size: 1.0625rem; color: var(--text); }
+.zahlen .zusatz { font-size: 0.9375rem; }
+.kennzahlen .stand { margin-top: 1rem; }
+.anfrage { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(2.25rem, 5vw, 3.5rem); }
+.anfrage p { font-size: 1rem; color: var(--text-2); }
+.anfrage + .stimme { margin-top: clamp(3.5rem, 8vw, 6.5rem); }
+
+/* Stimmen, Einblicke, Medienecho: drei Bänder untereinander */
+.stimme { padding-block: 1.75rem 2rem; }
+.stimme + .stimme { margin-top: 0; }
+.stimme blockquote { max-width: 24em; font: 500 var(--fs-zitat)/1.2 var(--display); }
+.stimme figcaption { margin-top: 1.1rem; }
+/* Am Handy steht das erste Bild über die ganze Breite, die beiden anderen nebeneinander darunter. */
+.einblicke { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(2rem, 6vw, 4.5rem); }
+.einblicke li:first-child { grid-column: 1 / -1; }
+.einblicke img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--gedaempft); }
+.echo { margin-top: clamp(3rem, 8vw, 6.5rem); }
+/* Am Handy steht das Heftfoto unter dem Zitat, damit es nicht direkt an der Bildreihe klebt. */
+.echo .tafel { order: 0; margin: clamp(1.75rem, 6vw, 2.5rem) calc(-1 * var(--aussen)) 0; }
+.echo__zitat { max-width: 20em; font: 500 clamp(1.625rem, 1.15rem + 1.7vw, 2.5rem)/1.16 var(--display); }
+.echo__rubrik { margin-top: 1.4rem; }
+.echo__quelle { margin-top: 0.15rem; font-size: 1rem; color: var(--text-2); }
+.echo__quelle strong { color: var(--text); }
+.echo__quelle strong::after { content: ", "; font-weight: 400; color: var(--text-2); }
+
+/* Fragen und Antworten */
+.frage { padding-block: 1.25rem 1.35rem; }
+.frage dt { font: 600 1.375rem/1.2 var(--display); }
+.frage dd { max-width: 34rem; margin-top: 0.4rem; }
+
+/* 8 · Kontakt und Fußzeile der Startseite stehen auf dem Salbei des CD, wie das Vorsatzpapier am Ende eines Buchs.
+   Auch dieser Bereich vertauscht nur die Farbwerte. Kontrast der Schrift auf Salbei: 5,7 zu 1, der Beschriftungen: 5,2 zu 1. */
+.salbei {
+  --bg: var(--salbei);
+  --text: var(--papier);
+  --text-2: var(--papier-3);
+  --meta: var(--papier-3);
+  --linie: color-mix(in srgb, var(--papier) 30%, transparent);
+  --linie-2: color-mix(in srgb, var(--papier) 20%, transparent);
+  --reaktion: var(--gelb);
+  background: var(--bg);
+  color: var(--text);
+}
+/* Die Felder bleiben hell wie auf dem Papier. In ihnen gilt wieder die dunkle Textfarbe für die Schrift.
+   Im Ruhezustand haben sie keinen Rahmen: Die helle Fläche hebt sich genug vom Salbei ab.
+   Beim Überfahren und bei einem Fehler bekommen sie den dunklen Rahmen, wie auf dem Papier. */
+.salbei .feld :is(input, select, textarea) { --text: var(--tinte); border-color: transparent; }
+.salbei .feld :is(input, select, textarea):hover, .salbei .feld [aria-invalid="true"] { border-color: var(--tinte); }
+
+/* Die Mail-Adresse bricht nur an der Trennstelle nach dem „@" um (siehe page.tsx), nicht mitten im Wort. */
+.kontakt__wege { order: -1; overflow-wrap: break-word; }
+/* Mail und Instagram: Die Klickfläche ist 44 px hoch. */
+.kontakt__wege a { display: inline-block; padding-block: 0.45rem; }
+.formular { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 1rem; max-width: 40rem; margin-top: 2rem; }
+.feld { display: grid; gap: 0.5rem; align-content: start; }
+.feld input, .feld select, .feld textarea { width: 100%; min-height: 3.125rem; padding: 0.75rem 0.9rem; border: 1px solid var(--gestrichen); border-radius: 0; background: var(--flaeche); color: var(--text); font: 400 1rem/1.4 var(--lese); }
+.feld input:hover, .feld select:hover, .feld textarea:hover { border-color: var(--text); }
+.feld textarea { min-height: 8.5rem; resize: vertical; }
+.feld select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2A27' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.8rem center; background-size: 1.1rem; }
+.feld [aria-invalid="true"] { border-color: var(--text); }
+.feld__fehler { font-size: 0.9375rem; line-height: 1.4; }
+.falle { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+.formular__senden, .formular__hinweis, .formular__meldung, .feld--breit { grid-column: 1 / -1; }
+.formular__hinweis { font-size: 0.875rem; line-height: 1.5; color: var(--meta); }
+.formular__meldung { font-size: 1rem; }
+.danke { margin-top: 2rem; font: 500 var(--fs-zitat)/1.25 var(--display); }
+
+/* Fußzeile: Ihre Linie schließt die senkrechte Linie ab. */
+.fuss__innen { margin-inline: var(--aussen); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; padding-block: 1.15rem; border-top: 1px solid var(--linie); font-size: 0.9375rem; color: var(--meta); }
+.fuss__gruppe { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+/* Impressum und Datenschutz: Klickfläche 44 px hoch. */
+.fuss__gruppe a { display: inline-block; padding-block: 0.65rem; }
+
+/* Rechtstexte */
+/* Höchstens 40rem: rund 70 Zeichen pro Zeile in der Leseschrift, bei 44rem waren es bis zu 77. */
+.recht { max-width: 40rem; }
+.recht h1 { font-size: var(--fs-h2); line-height: 1.02; }
+.recht h2 { margin-top: 2.5rem; font: 600 1.5rem/1.2 var(--display); letter-spacing: 0; }
+.recht p, .recht ul { margin-top: 0.9rem; }
+.recht ul { padding-left: 1.2rem; list-style: disc; }
+.recht__offen { padding: 0.75rem 1rem; background: var(--gelb); font-size: 0.9375rem; line-height: 1.5; }
+
+@media (min-width: 36rem) {
+  /* Hängende Anführungszeichen: Der Text beginnt bündig, das Zeichen steht davor. */
+  .stimme blockquote, .echo__zitat { text-indent: -0.42em; }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
+@media (min-width: 44rem) {
+  .formular { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-::selection {
-  background: rgba(174, 185, 161, 0.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Ab 56 rem: Rand links, Satzspiegel rechts, dazwischen die senkrechte Linie auf einem Drittel der Breite.
+   Die Seite hat vier Spalten: Rand, Steg mit der Linie, Satzspiegel, Luft bis zum rechten Bildschirmrand. */
+@media (min-width: 56rem) {
+  :root {
+    --fs-h1: clamp(6rem, 12.4vw, 11.125rem);                /* 96 bis 178 px */
+    --fs-zahl: clamp(6.5rem, 12.2vw, 12.5rem);              /* 104 bis 200 px */
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .seite { margin-inline: 0; display: grid; grid-template-columns: calc(var(--linie-x) - var(--steg)) calc(2 * var(--steg) + 1px) minmax(0, var(--satzspiegel)) minmax(var(--aussen), 1fr); }
+  .seite::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--linie-x); border-left: 1px solid var(--linie); pointer-events: none; }
+  .seite > * { grid-column: 3; min-width: 0; }
+
+  /* Eine Zeile gehört zusammen: rechts der Text, links im Rand seine Anmerkung, beide auf einer Grundlinie. */
+  .seite > .zeile, .seite > .register, .seite > .leistungen, .seite > .fragen { grid-column: 1 / 4; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+  .register > li, .eintrag, .leistung, .frage { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+  .zeile > *, .leistung > *, .frage > * { grid-column: 3; grid-row: 1; min-width: 0; }
+  /* Neben einem Bild beginnt der Text oben an der Bildkante. */
+  .seite > .zeile--bild { align-items: start; }
+  /* Was im Rand steht, ist rechtsbündig an der Linie und hält links Abstand zum Bildschirmrand. */
+  .rand { grid-column: 1; padding-left: var(--aussen); text-align: right; }
+  .marke { display: block; }
+
+  /* Waagrechte Linien beginnen an der senkrechten Linie. */
+  .eintrag::before, .leistung::before, .frage::before, .stimme::before,
+  .register > li:last-child .eintrag::after, .leistung:last-child::after, .frage:last-child::after { left: var(--linie-x); }
+
+  /* Tafeln stehen im Rand: links am Bildschirmrand, rechts bündig an der Linie. Alle sind gleich breit. */
+  .tafel, .aufmacher > .aufmacher__bild { order: 0; grid-column: 1; margin: 0 calc(-1 * var(--steg)) 0 0; padding-left: 0; }
+  .zeile--bild { margin-top: var(--absatz); }
+
+  /* Bildreihen laufen über alle Spalten. Sechs Bilder oder drei: Die Fuge nach dem ersten Drittel liegt auf der Linie. */
+  .seite > .raster, .seite > .einblicke { grid-column: 1 / -1; margin-inline: 0; }
+  .raster { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .einblicke { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .einblicke li:first-child { grid-column: auto; }
+  .formate__alle { margin-top: 1.5rem; }
+
+  /* 1 · Aufmacher: Das Foto steht im Rand, so groß wie das Porträt. Der Text daneben steht auf halber Höhe,
+     dafür sorgen die beiden dehnbaren Zeilen oben und unten. Die Rubrikzeile steht unter dem Foto. */
+  .aufmacher { grid-template-rows: 1fr repeat(4, auto) 1fr auto; padding-block: clamp(2.75rem, 8.2vh, 4.75rem) clamp(2.5rem, 7vh, 4.5rem); }
+  .aufmacher > .gestrichen { grid-row: 2; margin-top: 0; }
+  .aufmacher > h1 { grid-row: 3; margin-top: 1.375rem; }
+  .aufmacher > .unterzeile { grid-row: 4; margin-top: clamp(1.5rem, 3.6vh, 2.125rem); }
+  .aufmacher > .aktionen { grid-row: 5; margin-top: clamp(1.75rem, 4.6vh, 2.625rem); }
+  .aufmacher > .aufmacher__bild { grid-row: 1 / 7; align-self: center; }
+  .aufmacher > .ressort { order: 0; grid-column: 1; grid-row: 7; margin-top: 0.9rem; padding-left: var(--aussen); text-align: right; }
+
+  #ueber .zeile--bild { margin-top: var(--absatz); }
+
+  /* 4 · Register: Zahlen im Rand, Link rechts auf der Grundlinie der Rubrik */
+  .eintrag { padding-block: 0; }
+  .eintrag > * { grid-column: 3; min-width: 0; }
+  .eintrag h3 { grid-row: 1; margin-top: 1.75rem; font-size: 1.75rem; }
+  .eintrag__link { grid-row: 1; justify-self: end; margin-top: 0; }
+  .eintrag__hook { grid-row: 2; margin-top: 0.7rem; }
+  .eintrag__satz { grid-row: 3; margin-top: 0.6rem; padding-bottom: 2rem; }
+  .eintrag__zahlen { grid-column: 1; grid-row: 1 / span 3; display: block; margin-top: 0; font-size: 0.9375rem; }
+  .eintrag__zahlen span { display: block; }
+  .eintrag--bild .eintrag__hook, .eintrag--bild .eintrag__satz { padding-right: 7.5rem; }
+  .eintrag--bild .eintrag__bild { grid-column: 3; grid-row: 2 / span 2; justify-self: end; width: 5.5rem; margin-top: 0.7rem; }
+
+  /* 5 · Gelbes Band: das Zitat im Satzspiegel, die Erklärung als Anmerkung im Rand */
+  .band .seite::before { border-left-color: var(--linie-band); }
+  .band__text { max-width: calc(20rem + var(--aussen)); margin: 0 0 0 auto; padding-block: 0; border: 0; font-size: 1.0625rem; }
+
+  /* 6 · Zusammenarbeit: Titel und Satz nebeneinander, die Formate im Rand */
+  .leistung { padding-block: 0; }
+  .leistung__inhalt { display: grid; grid-template-columns: minmax(0, clamp(15rem, 23vw, 17rem)) minmax(0, 1fr); column-gap: clamp(1.25rem, 2.2vw, 2rem); align-items: baseline; padding-block: 1.75rem 2rem; }
+  .leistung__text { margin-top: 0; }
+  .leistung__formate { margin-top: 0; }
+
+  /* 7 · Zahlen: die Zahl links in fester Breite, damit die drei Beschriftungen untereinander stehen.
+     Beschriftung und Zusatz rechts daneben. Der Stand hängt im Rand auf der Grundlinie der ersten Zahl. */
+  .zahlen li { display: flex; align-items: baseline; gap: clamp(1.5rem, 3vw, 3rem); padding-block: 0.5rem 1.4rem; }
+  .zahl { flex: none; width: calc(var(--fs-zahl) * 2.3); }
+  .zahl__text { margin-top: 0; }
+  .zahlen .label { font-size: 1.25rem; }
+  .zahlen .zusatz { margin-top: 0.2rem; font-size: 1rem; }
+  .kennzahlen .stand { margin-top: 0; }
+
+  /* Stimmen: das Zitat im Satzspiegel, die Herkunft im Rand auf seiner ersten Grundlinie */
+  .stimme { padding-block: 0; }
+  .stimme blockquote { padding-block: 2rem 2.25rem; }
+  .stimme figcaption { margin-top: 0; }
+  /* Medienecho: Das Zitat ist der zweite große Satz der Seite und steht auf halber Höhe neben dem Heftfoto. */
+  .seite > .echo { align-items: center; margin-top: clamp(4.5rem, 7vw, 7rem); }
+  .echo .tafel { margin: 0 calc(-1 * var(--steg)) 0 0; }
+  .echo__zitat { max-width: 15em; font-size: clamp(2.5rem, 1.2rem + 2.9vw, 3.5rem); line-height: 1.08; }
+
+  /* Fragen: die Frage im Rand, die Antwort im Satzspiegel */
+  .frage { padding-block: 0; }
+  .frage dd { max-width: none; margin-top: 0; padding: 1.5rem max(0px, 100% - 34rem) 1.6rem 0; }
+
+  /* 8 · Kontakt: Mail und Instagram im Rand neben dem Formular */
+  .kontakt__wege { order: 0; }
+  .formular, .danke { margin-top: 0; }
+}
+
+/* Solange der Rand für die Mail-Adresse zu schmal ist, stehen Mail und Instagram über dem Formular. */
+@media (min-width: 56rem) and (max-width: 71.99rem) {
+  .kontakt > .kontakt__wege { grid-column: 3; grid-row: 1; padding-left: 0; text-align: left; }
+  .kontakt > .formular, .kontakt > .danke { grid-row: 2; margin-top: 1.5rem; }
+}
+
+/* Ab 72 rem stehen Mail und Instagram im Rand. Wie jede Randnotiz steht die Mail-Adresse dort auf der Grundlinie
+   ihrer Zeile, hier der ersten Feldbeschriftung. Ohne Ausgleich lag sie 12 px tiefer: Die 44 px hohe Klickfläche
+   und die größere Zeilenhöhe der Leseschrift schieben sie nach unten. Gemessen bei 1440 px, alles in rem. */
+@media (min-width: 72rem) {
+  .kontakt > .kontakt__wege { margin-top: -0.7625rem; }
+}
+
+@media (min-width: 60rem) {
+  .navi { display: flex; }
+  .menue { display: none; }
+}
+
+@media (max-width: 30rem) {
+  :root { --kopf: 4rem; }
+  .kopf__innen { gap: 0.375rem; }
+  .wortmarke { gap: 0.375rem; font-size: 1.125rem; }
+  .siegel { width: 1.75rem; height: 1.75rem; }
+  .btn--gelb { padding: 0 0.75rem; font-size: 0.8125rem; }
+}
+
+/* Unter 386 px ist neben Wortmarke, Button und Menü kein Platz für das Siegel. Dort steht die Wortmarke allein. */
+@media (max-width: 24.1rem) {
+  .siegel { display: none; }
+}
+
+/* Sehr schmal, zum Beispiel bei 400 % Zoom: Wortmarke, Button und Menü bleiben in einer Zeile sichtbar. */
+@media (max-width: 21.5rem) {
+  .kopf__innen { gap: 0.25rem; }
+  .wortmarke { font-size: 0.9375rem; }
+  .btn--gelb { padding: 0 0.5rem; }
+}
+
+/* Bewegung. Alles ist ohne sie vollständig sichtbar. Nur das Hochzählen der drei Zahlen braucht JavaScript. */
+a, .btn, .eintrag h3, .eintrag__link, .feld input, .feld select, .feld textarea {
+  transition: color var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out), border-color var(--duration-quick) var(--ease-out);
+}
+
+/* Die Linie unter der Kopfzeile erscheint erst, wenn die Seite rollt. Ohne Unterstützung steht sie immer da. */
+@supports (animation-timeline: scroll()) {
+  .kopf { border-bottom-color: transparent; animation: kopflinie linear both; animation-timeline: scroll(root block); animation-range: 0 5rem; }
+  @keyframes kopflinie { to { border-bottom-color: var(--linie); } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Der eine gesetzte Moment: Die senkrechte Linie wird gezogen, die drei Zeilen werden nacheinander gestrichen,
+     dann fährt der Textmarker über die beiden Zeilen der Überschrift. */
+  /* Die Linie wächst über ihre Hintergrundgröße, wie die Streichungen. So braucht sie keine eigene Ebene. */
+  .aufmacher::before { width: 1px; border-left: 0; background: linear-gradient(var(--linie), var(--linie)) no-repeat 0 0 / 100% 100%; animation: linie-ziehen var(--duration-very-slow) var(--ease-smooth-out) both; }
+  @keyframes linie-ziehen { from { background-size: 100% 0%; } }
+  .gestrichen p { animation: verblassen var(--duration-very-slow) var(--ease-in-out) both; animation-delay: calc(400ms + var(--zeile, 0) * 350ms); }
+  .gestrichen p:nth-child(2) { --zeile: 1; }
+  .gestrichen p:nth-child(3) { --zeile: 2; }
+  .gestrichen s {
+    text-decoration-line: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 0.045em;
+    animation: streichen var(--duration-very-slow) var(--ease-smooth-out) both;
+    animation-delay: calc(400ms + var(--zeile, 0) * 350ms);
   }
+  @keyframes streichen { from { background-size: 0% 0.045em; } }
+  @keyframes verblassen { from { color: var(--text); } }
+  /* Der Marker setzt an, wenn der dritte Strich fertig ist, erst auf „Haltung", dann auf „statt Hype.". */
+  .marker::before { transform-origin: left center; animation: markieren var(--duration-very-slow) var(--ease-smooth-out) both; animation-delay: 1700ms; }
+  .umbruch .marker::before { animation-delay: 2100ms; }
+  @keyframes markieren { from { transform: skewX(-9deg) scaleX(0); } }
+
+  /* Dieselbe Geste weiter unten: Jede Haarlinie wird beim Rollen von der senkrechten Linie aus gezogen.
+     Sie beginnt erst, wenn die Linie ins Bild kommt. Davor steht die Linie fertig da, also auch im Druck
+     und auf Aufnahmen der ganzen Seite. Nach einem Fünftel des Wegs durchs Bild ist sie vollständig. */
+  @supports (animation-timeline: view()) {
+    .eintrag::before, .leistung::before, .frage::before, .stimme::before {
+      transform-origin: left; animation: ziehen linear forwards; animation-timeline: view(); animation-range: cover 0% cover 22%;
+    }
+    @keyframes ziehen { from { transform: scaleX(0); } }
+  }
+
+  .menue[open] .menue__liste { transform-origin: top right; animation: menue-auf var(--duration-fast) var(--ease-smooth-out); }
+  /* Das Beitragsfenster und sein abgedunkelter Grund blenden in 250 ms ein. */
+  .beitrag[open], .beitrag[open]::backdrop { animation: einblenden var(--duration-fast) var(--ease-out); }
+  @keyframes menue-auf { from { opacity: 0; transform: scale(var(--scale-medium)); } }
+
+  .danke, .formular__meldung { animation: erscheinen var(--duration-very-slow) var(--ease-in-out); }
+  @keyframes erscheinen { from { opacity: 0; transform: translateY(var(--distance-medium)); filter: blur(var(--blur-medium)); } }
+  .feld__fehler { animation: einblenden var(--duration-quick) var(--ease-out); }
+  @keyframes einblenden { from { opacity: 0; } }
 }

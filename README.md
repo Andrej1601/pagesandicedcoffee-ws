@@ -1,49 +1,30 @@
-# pagesandicedcoffee
+# pagesandicedcoffee.de
 
-Deploybare Next.js-Quelle fuer Hostinger.
+Visitenkarte für Kooperationen mit Katharina Soennecken (@pagesandicedcoffee). Next.js-Projekt, läuft bei Hostinger als Node-App.
 
-## Lokale Entwicklung
+**Alles Wichtige steht in [ANLEITUNG.md](ANLEITUNG.md):** Inhalte ändern, veröffentlichen, Checkliste vor dem Start.
 
-```bash
-npm install
-npm run dev
+## Kurzfassung
+
+```
+npm install        # einmalig
+npm run dev        # lokal ansehen unter http://localhost:3000
+npm run build      # für den Server bauen
+npm run pruefen    # nach dem Bauen: prüft, ob etwas vor dem Hochladen fehlt
+npm run start      # die gebaute Seite starten
 ```
 
-## Produktion
+## Wo was liegt
 
-```bash
-npm run build
-npm run start
-```
+| Was | Wo |
+|---|---|
+| Zahlen, Beispielbeiträge, Fragen, Instagram-Raster | `inhalte.ts` |
+| Feste Texte der Startseite | `app/page.tsx` |
+| Aussehen | `app/globals.css` |
+| Kontaktformular und Menü | `app/interaktiv.tsx` |
+| Mailversand | `app/api/kontakt/route.ts` |
+| Impressum und Datenschutz | `recht/impressum.json`, `recht/datenschutz.json` |
+| Bilder | `public/bilder/` |
+| Schriften | `app/fonts/` |
 
-## Hostinger
-
-Dieses Repository ist absichtlich so aufgebaut, dass die App direkt im Repository-Root liegt:
-
-- `package.json` im Root
-- `app/`, `public/` und `src/` im Root
-- `package-lock.json` vorhanden
-- Node-Version per `engines` auf `22.x` festgelegt
-
-Hostinger sollte das Projekt damit als Node.js-/Next.js-App erkennen.
-
-Empfohlene Deploy-Einstellungen:
-
-- Framework: `Next.js`
-- Node.js-Version: `22.x`
-- Build Command: `npm run build`
-- Start Command: `npm run start`
-
-## Inhalte
-
-Die wichtigsten Inhalte liegen in:
-
-- `src/content.json`
-- `variant.json`
-
-## Rechtliches
-
-Die rechtlichen Seiten liegen unter:
-
-- `app/impressum/page.tsx`
-- `app/datenschutz/page.tsx`
+Hostinger-Einstellungen: Build-Befehl `npm run build`, Start-Befehl `npm run start`, Node.js 22.
