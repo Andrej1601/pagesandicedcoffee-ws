@@ -249,8 +249,6 @@ export default function Startseite() {
                 height={1280}
                 alt="Aufgeschlagenes Buch mit Sonnenblumen"
                 decoding="async"
-                // Das Foto ist das größte Element im ersten Bildschirm. Der Browser holt es deshalb vor allen anderen Bildern.
-                fetchPriority="high"
               />
             </figure>
           </div>
