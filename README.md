@@ -24,7 +24,7 @@ npm run start      # die gebaute Seite starten
 | Kontaktformular und Menü | `app/interaktiv.tsx` |
 | Mailversand | `app/api/kontakt/route.ts` |
 | Impressum und Datenschutz | `recht/impressum.json`, `recht/datenschutz.json` |
-| Bilder | `public/bilder/` |
+| Bilder | `bilder/`, eingebunden über `bilder/index.ts` (nicht `public/`: Hostinger liefert Unterordner von `public/` nicht aus) |
 | Schriften | `app/fonts/` |
 | Für Suchmaschinen und KI-Assistenten: `robots.txt`, Sitemap, `/llms.txt` | `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts` (die llms.txt entsteht aus `inhalte.ts`) |
 

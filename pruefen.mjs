@@ -27,6 +27,14 @@ for (const datei of ["recht/datenschutz.json", "recht/impressum.json"]) {
 const inhalte = lies("inhalte.ts") ?? "";
 const ohneBild = (inhalte.match(/bild: ""/g) ?? []).length;
 if (ohneBild > 0) hinweise.push(`${ohneBild} Beispielbeiträge haben noch kein Titelbild (inhalte.ts, Feld „bild").`);
+// Ein Titelbild erscheint nur, wenn es auch in bilder/index.ts eingetragen ist.
+const bilderListe = lies("bilder/index.ts") ?? "";
+for (const [, name] of inhalte.matchAll(/bild: "([^"]+)"/g)) {
+  if (!existsSync(`bilder/${name}`)) fehler.push(`Titelbild „${name}" fehlt im Ordner bilder.`);
+  else if (!bilderListe.includes(`"${name}"`)) fehler.push(`Titelbild „${name}" ist nicht in bilder/index.ts eingetragen (Liste titelbilder).`);
+}
+// Die Fotos liegen im Ordner bilder, nicht in public. Hostinger liefert Unterordner von public nicht aus.
+if (existsSync("public/bilder")) fehler.push("Der Ordner public/bilder existiert wieder. Fotos gehören nach bilder/ und werden in bilder/index.ts importiert.");
 
 // 3 · Testmodus darf nicht mit hochgeladen werden
 if (existsSync(".env.local")) hinweise.push(".env.local liegt im Ordner. Die Datei gehört nicht auf den Server.");

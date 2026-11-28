@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { buchkulturAusgabe, formate, fragen, instagramProfil, kontaktMail, stand, zahlen } from "@/inhalte";
 import { followerAnzahl, neuesteBeitraege } from "@/instagram";
+import { auswahl, fotos, portraetGross, titelbilder } from "@/bilder";
 import { Kontaktformular, Menue, Zaehler } from "./interaktiv";
 import { Instagramstreifen } from "./beitragsfenster";
 
@@ -115,7 +116,7 @@ const strukturierteDaten = (follower: number | null) => ({
       name: "Katharina Soennecken",
       alternateName: "pagesandicedcoffee",
       url: `${adresse}/`,
-      image: `${adresse}/bilder/portraet-1600.webp`,
+      image: `${adresse}${portraetGross.src}`,
       description: "Literaturkritik auf Instagram. Haltung statt Hype. Gegenwartsliteratur auf @pagesandicedcoffee.",
       knowsAbout: ["Literaturkritik", "Gegenwartsliteratur", "Buchmarkt und Lesekultur"],
       knowsLanguage: "de",
@@ -181,12 +182,12 @@ async function StrukturierteDaten() {
 
 /*
  * Die drei Einblicke als Bildreihe. Jedes Bild nimmt ein Drittel der Breite ein. Das erste steht links
- * der senkrechten Linie, die beiden anderen rechts davon. klein und gross sind die beiden Breiten der Datei.
+ * der senkrechten Linie, die beiden anderen rechts davon. Die Dateien und ihre Breiten stehen in bilder/index.ts.
  */
 const einblicke = [
-  { datei: "schatten", klein: 640, gross: 1080, alt: "Schatten einer lesenden Person an der Wand" },
-  { datei: "tee", klein: 480, gross: 960, alt: "Aufgeschlagenes Buch mit Tee und Wollsocken" },
-  { datei: "lampenlicht", klein: 480, gross: 960, alt: "Buch und Tasse auf einer Decke im Lampenlicht" },
+  { name: "schatten", foto: fotos.schatten, alt: "Schatten einer lesenden Person an der Wand" },
+  { name: "tee", foto: fotos.tee, alt: "Aufgeschlagenes Buch mit Tee und Wollsocken" },
+  { name: "lampenlicht", foto: fotos.lampenlicht, alt: "Buch und Tasse auf einer Decke im Lampenlicht" },
 ];
 
 export default function Startseite() {
@@ -198,7 +199,7 @@ export default function Startseite() {
           {/* Das Siegel ist Schmuck: Der Name steht direkt daneben als Text. */}
           <a className="wortmarke" href="#top">
             {/* Der Browser wählt nach der Größe im Kopf (28, 44 oder 55 px). Die kleine Datei reicht fast überall, die große lädt nur ein sehr dichter Bildschirm. */}
-            <img className="siegel" src="/bilder/siegel-96.webp" srcSet="/bilder/siegel-96.webp 96w, /bilder/siegel-192.webp 192w" sizes="(max-width: 30rem) 28px, (min-width: 100rem) 55px, 44px" width={44} height={44} alt="" />
+            <img className="siegel" src={fotos.siegel.standard.src} srcSet={auswahl(fotos.siegel)} sizes="(max-width: 30rem) 28px, (min-width: 100rem) 55px, 44px" width={44} height={44} alt="" />
             pagesandicedcoffee
           </a>
           <nav className="navi" aria-label="Hauptnavigation">
@@ -242,13 +243,15 @@ export default function Startseite() {
             <p className="aufmacher__partner">Kooperationen mit Verlagen, Marken und Agenturen.</p>
             <figure className="aufmacher__bild">
               <img
-                src="/bilder/sonnenblumen-960.webp"
-                srcSet="/bilder/sonnenblumen-480.webp 480w, /bilder/sonnenblumen-960.webp 960w"
+                src={fotos.sonnenblumen.standard.src}
+                srcSet={auswahl(fotos.sonnenblumen)}
                 sizes="(min-width: 56rem) 34vw, 100vw"
-                width={960}
-                height={1280}
+                width={fotos.sonnenblumen.standard.width}
+                height={fotos.sonnenblumen.standard.height}
                 alt="Aufgeschlagenes Buch mit Sonnenblumen"
                 decoding="async"
+                // Das Foto ist das größte Element im ersten Bildschirm. Der Browser holt es deshalb vor allen anderen Bildern.
+                fetchPriority="high"
               />
             </figure>
           </div>
@@ -276,11 +279,11 @@ export default function Startseite() {
               </div>
               <figure className="tafel rand">
                 <img
-                  src="/bilder/portraet-1080.webp"
-                  srcSet="/bilder/portraet-640.webp 640w, /bilder/portraet-1080.webp 1080w, /bilder/portraet-1600.webp 1600w"
+                  src={fotos.portraet.standard.src}
+                  srcSet={auswahl(fotos.portraet)}
                   sizes="(min-width: 56rem) 34vw, 100vw"
-                  width={1080}
-                  height={1350}
+                  width={fotos.portraet.standard.width}
+                  height={fotos.portraet.standard.height}
                   alt="Katharina im Lesesessel vor ihrem Bücherregal, mit Buch und Brille"
                   loading="lazy"
                   decoding="async"
@@ -298,14 +301,17 @@ export default function Startseite() {
               <p className="marke rand">Was es bei mir gibt</p>
             </div>
             <ul className="register">
-              {formate.map((f) => (
+              {formate.map((f) => {
+                // Das Titelbild kommt aus bilder/index.ts. Ein Name, der dort fehlt, zeigt kein Bild statt eines leeren Rahmens.
+                const titel = f.bild ? titelbilder[f.bild] : undefined;
+                return (
                 <li key={f.name}>
-                  <a className={f.bild ? "eintrag eintrag--bild" : "eintrag"} href={f.link} target="_blank" rel="noopener">
+                  <a className={titel ? "eintrag eintrag--bild" : "eintrag"} href={f.link} target="_blank" rel="noopener">
                     <h3>{f.name}</h3>
                     <p className="eintrag__hook">{f.hook}</p>
                     <p className="eintrag__satz">{f.satz}</p>
                     {/* Das Titelbild ist Schmuck: Die erste Zeile des Beitrags steht schon als Text daneben. */}
-                    {f.bild ? <img className="eintrag__bild" src={`/bilder/${f.bild}`} alt="" loading="lazy" decoding="async" /> : null}
+                    {titel ? <img className="eintrag__bild" src={titel.src} width={titel.width} height={titel.height} alt="" loading="lazy" decoding="async" /> : null}
                     <p className="eintrag__zahlen rand">
                       {/* Das Leerzeichen vor dem zweiten Teil sieht man nicht. Es trennt die beiden Zahlen auch als reinen Text. */}
                       {f.zahlen.split(" · ").map((teil, i) => (
@@ -318,7 +324,8 @@ export default function Startseite() {
                     <span className="eintrag__link">Beitrag auf Instagram ansehen</span>
                   </a>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             <Instagramraster />
             <p className="formate__alle">
@@ -437,14 +444,14 @@ export default function Startseite() {
 
             {/* Dann die Einblicke als eine Bildreihe von Rand zu Rand. Die senkrechte Linie läuft durch ihre erste Fuge. */}
             <ul className="einblicke">
-              {einblicke.map(({ datei, klein, gross, alt }, i) => (
-                <li key={datei}>
+              {einblicke.map(({ name, foto, alt }, i) => (
+                <li key={name}>
                   <img
-                    src={`/bilder/${datei}-${klein}.webp`}
-                    srcSet={`/bilder/${datei}-${klein}.webp ${klein}w, /bilder/${datei}-${gross}.webp ${gross}w`}
+                    src={foto.standard.src}
+                    srcSet={auswahl(foto)}
                     sizes={i === 0 ? "(min-width: 56rem) 34vw, 100vw" : "(min-width: 56rem) 34vw, 50vw"}
-                    width={klein}
-                    height={Math.round((klein * 4) / 3)}
+                    width={foto.standard.width}
+                    height={foto.standard.height}
                     alt={alt}
                     loading="lazy"
                     decoding="async"
@@ -473,11 +480,11 @@ export default function Startseite() {
               </div>
               <figure className="tafel rand">
                 <img
-                  src="/bilder/buchkultur-ganz-720.webp"
-                  srcSet="/bilder/buchkultur-ganz-720.webp 720w, /bilder/buchkultur-ganz-1080.webp 1080w"
+                  src={fotos.buchkultur.standard.src}
+                  srcSet={auswahl(fotos.buchkultur)}
                   sizes="(min-width: 56rem) 34vw, 100vw"
-                  width={720}
-                  height={960}
+                  width={fotos.buchkultur.standard.width}
+                  height={fotos.buchkultur.standard.height}
                   alt="Aufgeschlagenes Buchkultur-Heft mit Katharinas Porträt"
                   loading="lazy"
                   decoding="async"

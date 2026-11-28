@@ -40,7 +40,8 @@ export const zahlen = [
  * hook   = erste Zeile des Beitrags. Steht kursiv unter dem Namen der Rubrik.
  * zahlen = die beiden Zahlen. Der Punkt · trennt sie. Am Desktop stehen sie links im Rand untereinander.
  * link   = Adresse des Beitrags auf Instagram
- * bild   = freiwillig: Dateiname eines Titelbilds im Ordner public/bilder, zum Beispiel "klartext.webp".
+ * bild   = freiwillig: Dateiname eines Titelbilds im Ordner bilder, zum Beispiel "klartext.webp".
+ *          Das Bild muss zusätzlich in bilder/index.ts eingetragen sein, dort steht wie.
  *          Es erscheint klein rechts am Eintrag. Ohne Bild leer lassen: ""
  */
 export const formate = [

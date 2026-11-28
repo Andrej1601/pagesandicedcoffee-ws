@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { auswahl, fotos } from "@/bilder";
 
 /*
  * Gemeinsamer Rahmen für Impressum, Datenschutz und die Seite für Adressen, die es nicht gibt:
@@ -14,7 +15,7 @@ export function Seitenrahmen({ children }: { children: ReactNode }) {
         <div className="kopf__innen">
           <a className="wortmarke" href="/">
             {/* Wie auf der Startseite: Der Browser wählt nach der Größe im Kopf, die kleine Datei reicht fast überall. */}
-            <img className="siegel" src="/bilder/siegel-96.webp" srcSet="/bilder/siegel-96.webp 96w, /bilder/siegel-192.webp 192w" sizes="(max-width: 30rem) 28px, (min-width: 100rem) 55px, 44px" width={44} height={44} alt="" />
+            <img className="siegel" src={fotos.siegel.standard.src} srcSet={auswahl(fotos.siegel)} sizes="(max-width: 30rem) 28px, (min-width: 100rem) 55px, 44px" width={44} height={44} alt="" />
             pagesandicedcoffee
           </a>
           <a className="btn btn--gelb" href="/#kontakt">Mediakit anfragen</a>

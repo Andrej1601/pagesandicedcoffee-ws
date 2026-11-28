@@ -45,11 +45,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Eigene Bilder darf der Browser einen Tag lang behalten. Ein ausgetauschtes Bild ist spätestens dann überall neu.
-        source: "/bilder/:datei*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
-      },
-      {
         // Die Startseite nennt im HTTP-Kopf ihre Kurzfassung für KI-Assistenten und die Sitemap (Link-Header nach RFC 8288).
         // So finden Agenten beides, ohne die Seite zu lesen. Die Verweise auf die Schriften schickt Next.js weiter in einer eigenen Link-Zeile.
         source: "/",
