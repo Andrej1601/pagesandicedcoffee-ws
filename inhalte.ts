@@ -90,7 +90,7 @@ export const fragen = [
   {
     frage: "Wer steckt hinter pagesandicedcoffee?",
     antwort:
-      "Katharina Soennecken. Seit 2023 erzähle ich als Creatorin auf Instagram von Gegenwartsliteratur. Mein Kanal heißt @pagesandicedcoffee: Literaturkritik auf Instagram, Haltung statt Hype.",
+      "Katharina Soennecken. Seit 2023 berichte ich über Bücher und unsere Lesekultur. Mein Kanal heißt @pagesandicedcoffee: Literaturkritik auf Instagram, Haltung statt Hype.",
   },
   {
     frage: "Mit wem arbeitest du zusammen?",
@@ -102,7 +102,7 @@ export const fragen = [
   },
   {
     frage: "Worüber schreibst du?",
-    antwort: "Über Gegenwartsliteratur. Andere Genres kommen nur im Format HYPE CHECK vor.",
+    antwort: "Über unsere Lesekultur, aktuelle Themen der Buchwelt und meine aktuellen Bücher.",
   },
   {
     frage: "Bleibst du in Kooperationen ehrlich?",
@@ -115,7 +115,7 @@ export const fragen = [
   {
     frage: "Wie erreiche ich dich für eine Kooperation?",
     antwort:
-      "Über das Formular auf dieser Seite oder per Mail an katharina@pagesandicedcoffee.de. Das Mediakit schicke ich dir auf Anfrage.",
+      "Über das Formular auf dieser Seite oder per Mail an katharina@pagesandicedcoffee.de.",
   },
 ];
 

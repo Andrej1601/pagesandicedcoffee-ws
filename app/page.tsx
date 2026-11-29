@@ -273,8 +273,8 @@ export default function Startseite() {
                 </p>
                 <p>
                   Lange war ich Teil einer Buchwelt, die stark von Trends und Ästhetik geprägt war. Ich habe vieles davon
-                  mitgemacht. Dann kam ein Buch, in dem ich mich zum ersten Mal gesehen gefühlt habe. Seitdem weiß ich, wie viel
-                  mehr ein Buch sein kann.
+                  mitgemacht. Dann kam zum ersten Mal ein Buch, von dem ich mich wirklich gesehen fühlte und das lange in mir
+                  arbeitete. Seitdem weiß ich, wie viel mehr ein Buch sein kann.
                 </p>
                 <p>Heute lese ich anders. Aufmerksamer, ruhiger, kritischer.</p>
               </div>
