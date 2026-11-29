@@ -15,7 +15,7 @@ export async function GET() {
   const follower = await followerAnzahl();
 
   const zeilen = [
-    "# Katharina Soennecken · pagesandicedcoffee · Literaturkritik auf Instagram",
+    "# Katharina Soennecken · Literaturkritik auf Instagram",
     "",
     "> Haltung statt Hype. Gegenwartsliteratur auf @pagesandicedcoffee. Kooperationen mit Verlagen, Marken und Agenturen, Mediakit auf Anfrage.",
     "",

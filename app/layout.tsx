@@ -22,11 +22,14 @@ const lese = localFont({
   display: "swap",
 });
 
-/* Seitentitel und Beschreibung sind freigegeben (Briefing Kap. 4) und stehen wortgetreu hier. */
+/* Seitentitel und Beschreibung sind freigegeben (Briefing Kap. 4) und stehen wortgetreu hier.
+   Der Titel ist am 29.11.2026 auf 52 Zeichen gekürzt worden, weil Bing ab etwa 70 und Google ab etwa 60 abschneidet.
+   „pagesandicedcoffee" steht weiter in der Adresse, und Google zeigt es als Seitenname über dem Titel.
+   Dieselbe Zeile steht auch in app/page.tsx (strukturierte Daten) und in app/llms.txt/route.ts. */
 export const metadata: Metadata = {
   metadataBase: new URL("https://pagesandicedcoffee.de"),
   title: {
-    default: "Katharina Soennecken · pagesandicedcoffee · Literaturkritik auf Instagram",
+    default: "Katharina Soennecken · Literaturkritik auf Instagram",
     template: "%s · pagesandicedcoffee",
   },
   description:

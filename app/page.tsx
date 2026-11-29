@@ -101,7 +101,7 @@ const strukturierteDaten = (follower: number | null) => ({
       "@type": "ProfilePage",
       "@id": `${adresse}/#seite`,
       url: `${adresse}/`,
-      name: "Katharina Soennecken · pagesandicedcoffee · Literaturkritik auf Instagram",
+      name: "Katharina Soennecken · Literaturkritik auf Instagram",
       description:
         "Haltung statt Hype. Gegenwartsliteratur auf @pagesandicedcoffee. Kooperationen mit Verlagen, Marken und Agenturen, Mediakit auf Anfrage.",
       inLanguage: "de-DE",
