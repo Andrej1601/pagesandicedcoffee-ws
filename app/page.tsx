@@ -105,8 +105,9 @@ const strukturierteDaten = (follower: number | null) => ({
       description:
         "Haltung statt Hype. Gegenwartsliteratur auf @pagesandicedcoffee. Kooperationen mit Verlagen, Marken und Agenturen, Mediakit auf Anfrage.",
       inLanguage: "de-DE",
-      // Aus „11/2026" wird 2026-11-01. Der Erste steht für den Monat, weil Suchmaschinen ein volles Datum erwarten.
-      dateModified: `${stand.split("/").reverse().join("-")}-01`,
+      // Aus „11/2026" wird 2026-11-01T00:00:00Z. Der Erste steht für den Monat. Google verlangt hier Datum und Uhrzeit
+      // mit Zeitzone, ein reines Datum meldet der Test als ungültig. Z (UTC) erspart die Umstellung auf Sommerzeit.
+      dateModified: `${stand.split("/").reverse().join("-")}-01T00:00:00Z`,
       isPartOf: { "@id": `${adresse}/#website` },
       mainEntity: { "@id": `${adresse}/#katharina` },
     },
