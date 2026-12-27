@@ -27,6 +27,10 @@ import lampenlicht480 from "./lampenlicht-480.webp";
 import lampenlicht960 from "./lampenlicht-960.webp";
 import buchkultur720 from "./buchkultur-ganz-720.webp";
 import buchkultur1080 from "./buchkultur-ganz-1080.webp";
+import klartext from "./klartext.jpg";
+import hypeCheck from "./hype-check.jpg";
+import ungehyped from "./ungehyped.jpg";
+import wasBleibt from "./was-bleibt.jpg";
 
 /** Ein Foto in mehreren Breiten. „standard" steht im src, alle zusammen im srcset. */
 export type Foto = { standard: StaticImageData; fassungen: StaticImageData[] };
@@ -54,4 +58,9 @@ export const portraetGross = portraet1600;
  *    und unten eintragen:       "klartext.webp": klartext,
  * Steht ein Name in inhalte.ts, aber nicht hier, meldet npm run pruefen das als FEHLER.
  */
-export const titelbilder: Record<string, StaticImageData> = {};
+export const titelbilder: Record<string, StaticImageData> = {
+  "klartext.jpg": klartext,
+  "hype-check.jpg": hypeCheck,
+  "ungehyped.jpg": ungehyped,
+  "was-bleibt.jpg": wasBleibt,
+};
