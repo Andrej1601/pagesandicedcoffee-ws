@@ -24,6 +24,7 @@ const ANLIEGEN = [
   "Beitrag bei @pagesandicedcoffee",
   "UGC für unseren Kanal",
   "Lesung, Messe, Moderation",
+  "Presse und Interview",
   "Etwas anderes",
 ];
 const MAX = { name: 120, email: 200, firma: 160, anliegen: 60, nachricht: 5000 } as const;
@@ -105,7 +106,6 @@ export async function POST(request: Request) {
   // Die Absender-IP lässt sich fälschen. Deshalb gilt zusätzlich eine Obergrenze für alle zusammen.
   while (gesamt.length > 0 && jetzt - gesamt[0] >= 60 * 60_000) gesamt.shift();
   if (gesamt.length >= 30) return nein(429);
-  gesamt.push(jetzt);
   // Abgelaufene Einträge fliegen bei jeder Anfrage raus. Bei Überfüllung wird die Liste ganz geleert.
   for (const [adresse, zeiten] of versuche) {
     if (zeiten.every((zeit) => jetzt - zeit >= ZEHN_MINUTEN)) versuche.delete(adresse);
@@ -127,6 +127,8 @@ export async function POST(request: Request) {
   const anliegen = ANLIEGEN.includes(gewaehlt) ? gewaehlt : ANLIEGEN[ANLIEGEN.length - 1];
   const nachricht = feld(daten, "nachricht");
   if (!name || !nachricht || !MAIL_MUSTER.test(email)) return nein(422);
+  // Erst eine vollständige Anfrage zählt für die Obergrenze. Leere Anfragen können das Formular so nicht für alle sperren.
+  gesamt.push(jetzt);
 
   // Leere Variablen im Panel zählen wie nicht gesetzt, damit nie eine leere Adresse entsteht.
   const env = (name: string) => process.env[name]?.trim() || undefined;
