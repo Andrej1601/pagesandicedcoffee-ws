@@ -15,7 +15,7 @@
  */
 
 /** Steht klein und kursiv bei den Zahlen. Format: Monat/Jahr. Gilt für die Zahlen, die du von Hand pflegst. */
-export const stand = "11/2026";
+export const stand = "12/2026";
 
 /**
  * Die drei großen Zahlen direkt nach den drei Leistungen. Sie eröffnen den dunklen Teil der Seite, darunter steht der Button.
@@ -26,11 +26,12 @@ export const stand = "11/2026";
  *               Was bei „zahl" steht, erscheint dann nur, wenn Instagram gerade nicht antwortet.
  *               Das geht nur für die Follower. Engagement Rate und Anteil der Frauen gibt Instagram
  *               nicht heraus, die trägst du weiter hier ein.
+ *               Die Frauenquote gilt für alle Follower, deren Geschlecht Instagram kennt.
  */
 export const zahlen = [
-  { zahl: "27,8k", label: "Follower", zusatz: "", automatisch: true },
+  { zahl: "28,3k", label: "Follower", zusatz: "", automatisch: true },
   { zahl: "8 %", label: "Engagement Rate", zusatz: "auf die Reichweite", automatisch: false },
-  { zahl: "97 %", label: "Frauen", zusatz: "die meisten zwischen 25 und 44", automatisch: false },
+  { zahl: "95 %", label: "Frauen", zusatz: "die meisten zwischen 25 und 44", automatisch: false },
 ];
 
 /**
@@ -51,7 +52,7 @@ export const formate = [
     hook: "Wir haben so lange dafür gekämpft, niemandem zu gehören …",
     zahlen: "41.087 erreicht · 177 Shares",
     link: "https://www.instagram.com/p/DdLetuDiMt1/",
-    bild: "",
+    bild: "klartext.jpg",
   },
   {
     name: "HYPE CHECK",
@@ -59,7 +60,7 @@ export const formate = [
     hook: "Ein gefeierter Bestseller, den ich nicht empfehlen kann.",
     zahlen: "29.220 erreicht · 151 Shares",
     link: "https://www.instagram.com/reel/Dc_njNHIVPs/",
-    bild: "",
+    bild: "hype-check.jpg",
   },
   {
     name: "UNGEHYPED",
@@ -67,7 +68,7 @@ export const formate = [
     hook: "Es gibt Bücher, über die redet niemand.",
     zahlen: "20.559 erreicht · 215 neue Follower",
     link: "https://www.instagram.com/p/DbWCwzKjE6R/",
-    bild: "",
+    bild: "ungehyped.jpg",
   },
   {
     name: "WAS BLEIBT",
@@ -75,7 +76,7 @@ export const formate = [
     hook: "Er störte beim Atmen. Also weg mit ihm.",
     zahlen: "18.225 erreicht · 336 Saves",
     link: "https://www.instagram.com/p/Da0ly6Osvsh/",
-    bild: "",
+    bild: "was-bleibt.jpg",
   },
 ];
 
@@ -90,11 +91,11 @@ export const fragen = [
   {
     frage: "Wer steckt hinter pagesandicedcoffee?",
     antwort:
-      "Katharina Soennecken. Seit 2023 berichte ich über Bücher und unsere Lesekultur. Mein Kanal heißt @pagesandicedcoffee: Literaturkritik auf Instagram, Haltung statt Hype.",
+      "Katharina Soennecken. Ich bin Literaturkritikerin für alle, denen Bookstagram zu schnell und das Feuilleton zu weit weg ist. Seit 2023 berichte ich auf Instagram über Bücher und unsere Lesekultur. Mein Kanal heißt @pagesandicedcoffee.",
   },
   {
     frage: "Mit wem arbeitest du zusammen?",
-    antwort: "Mit Verlagen, Marken, Agenturen, Buchhandlungen und Veranstaltern.",
+    antwort: "Mit Verlagen, Marken, Agenturen, Buchhandlungen und Veranstalter*innen.",
   },
   {
     frage: "Was kann man bei dir buchen?",
@@ -102,7 +103,7 @@ export const fragen = [
   },
   {
     frage: "Worüber schreibst du?",
-    antwort: "Über unsere Lesekultur, aktuelle Themen der Buchwelt und meine aktuellen Bücher.",
+    antwort: "Vor allem über Gegenwartsliteratur. Dazu über unsere Lesekultur, aktuelle Themen der Buchwelt und meine aktuellen Bücher.",
   },
   {
     frage: "Bleibst du in Kooperationen ehrlich?",

@@ -29,7 +29,11 @@ const nextConfig: NextConfig = {
 
   /* Das Mediakit gibt es nur auf Anfrage. Die alte Unterseite führt zum Formular. */
   async redirects() {
-    return [{ source: "/mediakit", destination: "/#kontakt", statusCode: 301 }];
+    return [
+      // Die Adresse mit www führt auf die Hauptadresse, damit es jede Seite nur einmal gibt.
+      { source: "/:path*", has: [{ type: "host", value: "www.pagesandicedcoffee.de" }], destination: "https://pagesandicedcoffee.de/:path*", statusCode: 301 },
+      { source: "/mediakit", destination: "/#kontakt", statusCode: 301 },
+    ];
   },
 
   async headers() {

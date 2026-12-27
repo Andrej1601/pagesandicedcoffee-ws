@@ -1,3 +1,6 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import { instagramFeed } from "@/inhalte";
 
@@ -134,24 +137,63 @@ function medium(art: string | undefined, groessen: Groessen | undefined, quelle:
 
 type Feed = { beitraege: Beitrag[]; follower: number | null; details: Record<string, Details>; videos: Record<string, string> };
 
+/* Ohne Feed bleibt der Streifen weg, und die Follower-Zahl kommt aus inhalte.ts. */
+const LEER: Feed = { beitraege: [], follower: null, details: {}, videos: {} };
+
+/*
+ * Die letzte gelungene Antwort liegt zusätzlich als Datei im Ordner für vorläufige Dateien. Der Arbeitsspeicher reicht
+ * dafür nicht, weil Hostinger die App bei Ruhe beendet. In der Datei stehen nur die eigenen, öffentlichen Beiträge.
+ * Lesen und Schreiben dürfen scheitern, dann verhält sich die Seite wie ohne die Datei.
+ */
+const GEMERKT = join(tmpdir(), "pagesandicedcoffee-feed.json");
+
+async function merken(feed: Feed) {
+  try {
+    await writeFile(/* turbopackIgnore: true */ GEMERKT, JSON.stringify(feed), { mode: 0o600 });
+  } catch {
+    // Kein Platz oder keine Rechte: Dann gibt es eben keinen Ersatz.
+  }
+}
+
+async function gemerkt(): Promise<Feed | null> {
+  try {
+    const feed = JSON.parse(await readFile(/* turbopackIgnore: true */ GEMERKT, "utf8")) as Feed;
+    if (!Array.isArray(feed.beitraege) || !feed.details || !feed.videos) return null;
+    // Wurde inzwischen einer der Beiträge ausgeblendet, gilt der alte Stand nicht mehr.
+    const versteckt = instagramFeed.ausgeblendet.map(kennung);
+    return feed.beitraege.some((beitrag) => versteckt.includes(kennung(beitrag.link))) ? null : feed;
+  } catch {
+    return null;
+  }
+}
+
 /*
  * Lädt den Feed höchstens einmal pro Stunde. Kacheln, Beitragsfenster, Videos und die Zahl der Follower
  * kommen aus derselben Antwort, deshalb gibt es nur diesen einen Abruf.
+ * Antwortet Behold nicht, gilt der letzte gelungene Stand, und nach fünf Minuten folgt der nächste Versuch.
  */
 async function feedLaden(): Promise<Feed> {
   "use cache";
-  cacheLife("hours");
+  const frisch = instagramFeed.feedId ? await feedHolen() : LEER;
+  if (frisch) {
+    cacheLife("hours");
+    return frisch;
+  }
+  cacheLife({ stale: 300, revalidate: 300, expire: 86400 });
+  return (await gemerkt()) ?? LEER;
+}
 
-  // Fällt Behold aus, bleibt der Streifen weg und die Follower-Zahl kommt aus inhalte.ts.
-  const leer: Feed = { beitraege: [], follower: null, details: {}, videos: {} };
-  if (!instagramFeed.feedId) return leer;
+/* Fragt Behold und bereitet die Antwort auf. Null, wenn keine brauchbare Antwort kam. */
+async function feedHolen(): Promise<Feed | null> {
   try {
-    const antwort = await fetch(`https://feeds.behold.so/${instagramFeed.feedId}`);
-    if (!antwort.ok) return leer;
+    // Höchstens acht Sekunden. Sonst könnte eine hängende Verbindung das Erneuern der Seite aufhalten.
+    const antwort = await fetch(`https://feeds.behold.so/${instagramFeed.feedId}`, { signal: AbortSignal.timeout(8000) });
+    if (!antwort.ok) return null;
     const daten = (await antwort.json()) as { posts?: BeholdBeitrag[]; followersCount?: number };
+    if (!daten.posts?.length) return null;
     const versteckt = instagramFeed.ausgeblendet.map(kennung);
 
-    const gezeigt = (daten.posts ?? [])
+    const gezeigt = daten.posts
       .filter((beitrag) => eigeneAdresse(beitrag.sizes?.medium?.mediaUrl) && !versteckt.includes(kennung(beitrag.permalink)))
       .slice(0, instagramFeed.anzahl);
 
@@ -184,9 +226,11 @@ async function feedLaden(): Promise<Feed> {
     }
 
     const follower = typeof daten.followersCount === "number" && daten.followersCount > 0 ? daten.followersCount : null;
-    return { beitraege, follower, details, videos };
+    const feed: Feed = { beitraege, follower, details, videos };
+    await merken(feed);
+    return feed;
   } catch {
-    return leer;
+    return null;
   }
 }
 
