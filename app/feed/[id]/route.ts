@@ -4,12 +4,12 @@
  * Der Host steht fest im Code, der Pfad darf nur aus unverfänglichen Zeichen bestehen.
  * Andere Server lassen sich über diese Adresse also nicht ansprechen.
  */
-const PFAD = /^[A-Za-z0-9_\-=.%]{20,400}(\?class=[A-Za-z0-9]{1,40})?$/;
+const PFAD = /^(?=[^?]{20,800}(?:\?|$))[A-Za-z0-9_\-=.]+(?:\/[A-Za-z0-9_\-=.]+){0,3}(?:\?class=[A-Za-z0-9]{1,40})?$/;
 
 export async function GET(_anfrage: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const pfad = /^[A-Za-z0-9_-]{20,600}$/.test(id) ? Buffer.from(id, "base64url").toString("utf8") : "";
-  if (!PFAD.test(pfad)) return new Response(null, { status: 404 });
+  const pfad = /^[A-Za-z0-9_-]{20,1200}$/.test(id) ? Buffer.from(id, "base64url").toString("utf8") : "";
+  if (!PFAD.test(pfad) || pfad.includes("..")) return new Response(null, { status: 404 });
 
   try {
     // Keine Weiterleitungen, höchstens fünf Sekunden.
