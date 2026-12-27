@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Schutz vor Fehler 500: Next.js 16.4 verlängert den Link-Header sonst bei jeder Erneuerung der Startseite, vercel/next.js Issue 100959.
+  reactMaxHeadersLength: 0,
 
   /* Das Mediakit gibt es nur auf Anfrage. Die alte Unterseite führt zum Formular. */
   async redirects() {
