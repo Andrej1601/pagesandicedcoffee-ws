@@ -195,6 +195,8 @@ export default function Startseite() {
   return (
     <>
       <StrukturierteDaten />
+      {/* Nur mit der Tastatur sichtbar: Der erste Tabulator-Druck bietet an, das Menü zu überspringen. */}
+      <a className="sprung" href="#top">Zum Inhalt springen</a>
       <header className="kopf">
         <div className="kopf__innen">
           {/* Das Siegel ist Schmuck: Der Name steht direkt daneben als Text. */}
@@ -363,7 +365,7 @@ export default function Startseite() {
                   <li>Marken</li>
                   <li>Agenturen</li>
                   <li>Buchhandlungen</li>
-                  <li>Veranstalter</li>
+                  <li>Veranstalter*innen</li>
                 </ul>
               </div>
               <p className="marke rand">Zusammenarbeit</p>

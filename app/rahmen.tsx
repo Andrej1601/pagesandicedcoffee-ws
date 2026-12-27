@@ -11,6 +11,7 @@ type Abschnitt = { titel: string; text: string };
 export function Seitenrahmen({ children }: { children: ReactNode }) {
   return (
     <>
+      <a className="sprung" href="#inhalt">Zum Inhalt springen</a>
       <header className="kopf">
         <div className="kopf__innen">
           <a className="wortmarke" href="/">
@@ -23,7 +24,7 @@ export function Seitenrahmen({ children }: { children: ReactNode }) {
       </header>
 
       {/* Derselbe Aufbau wie die Startseite: Der Text steht im Satzspiegel, der Rand bleibt leer. */}
-      <main>
+      <main id="inhalt">
         <div className="seite">{children}</div>
       </main>
 

@@ -10,7 +10,7 @@ import { stand } from "@/inhalte";
  * Impressum und Datenschutz: der Tag der letzten Textänderung. Wer dort etwas ändert, trägt hier den neuen Tag ein.
  */
 const startseite = `${stand.split("/").reverse().join("-")}-01`;
-const impressum = "2026-11-28";
+const impressum = "2026-12-27";
 const datenschutz = "2026-11-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {

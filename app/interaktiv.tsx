@@ -10,6 +10,7 @@ const ANLIEGEN = [
   "Beitrag bei @pagesandicedcoffee",
   "UGC für unseren Kanal",
   "Lesung, Messe, Moderation",
+  "Presse und Interview",
   "Etwas anderes",
 ];
 

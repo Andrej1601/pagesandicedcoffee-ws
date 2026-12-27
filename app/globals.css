@@ -119,6 +119,10 @@ input, select, textarea { caret-color: var(--salbei); accent-color: var(--salbei
 
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
+/* Sprunglink zum Inhalt: liegt über dem oberen Rand und kommt erst ins Bild, wenn er mit der Tastatur erreicht wird. */
+.sprung { position: fixed; top: 0; left: var(--aussen); z-index: 20; padding: 0.75rem 1.25rem; background: var(--text); color: var(--bg); transform: translateY(-110%); }
+.sprung:focus { color: var(--bg); transform: translateY(0.5rem); }
+
 /* Schrift */
 h1 { font: 500 var(--fs-h1)/0.88 var(--display); letter-spacing: -0.015em; min-width: 0; }
 h1 .umbruch { display: block; white-space: nowrap; }
@@ -473,8 +477,12 @@ html:has(.beitrag[open]) { overflow: hidden; }
   .eintrag__satz { grid-row: 3; margin-top: 0.6rem; padding-bottom: 2rem; }
   .eintrag__zahlen { grid-column: 1; grid-row: 1 / span 3; display: block; margin-top: 0; font-size: 0.9375rem; }
   .eintrag__zahlen span { display: block; }
-  .eintrag--bild .eintrag__hook, .eintrag--bild .eintrag__satz { padding-right: 7.5rem; }
-  .eintrag--bild .eintrag__bild { grid-column: 3; grid-row: 2 / span 2; justify-self: end; width: 5.5rem; margin-top: 0.7rem; }
+  /* Mit Titelbild steht der Link unter dem Satz, damit das Bild rechts die ganze Höhe bekommt. */
+  .eintrag--bild { grid-template-rows: auto auto auto 1fr; }
+  .eintrag--bild .eintrag__hook, .eintrag--bild .eintrag__satz { padding-right: 11rem; }
+  .eintrag--bild .eintrag__satz { padding-bottom: 0; }
+  .eintrag--bild .eintrag__link { grid-row: 4; justify-self: start; margin-block: 0.9rem 1.75rem; }
+  .eintrag--bild .eintrag__bild { grid-column: 3; grid-row: 1 / span 4; justify-self: end; width: 9rem; margin-block: 1.75rem; }
 
   /* 5 · Gelbes Band: das Zitat im Satzspiegel, die Erklärung als Anmerkung im Rand */
   .band .seite::before { border-left-color: var(--linie-band); }
